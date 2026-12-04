@@ -8,7 +8,6 @@ docs/superpowers/
 **/node_modules/
 **/.next/
 **/dist/
-portfolio-site/.sites-runtime/
 
 # Local environment and secret files
 .env
