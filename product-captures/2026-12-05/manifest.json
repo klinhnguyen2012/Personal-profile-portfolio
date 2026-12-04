@@ -1,0 +1,127 @@
+{
+  "capturedAt": "2026-12-05",
+  "method": "Playwright Core with local Chrome, unauthenticated public pages",
+  "captures": [
+    {
+      "product": "lumos-edu",
+      "file": "01-landing-desktop.png",
+      "url": "https://lumos.education/",
+      "width": 1440,
+      "height": 900,
+      "description": "Public landing page and virtual lab introduction",
+      "source": "https://lumos.education/",
+      "httpStatus": 200,
+      "pageTitle": "LumosEdu",
+      "errors": []
+    },
+    {
+      "product": "lumos-edu",
+      "file": "02-simulation-library.png",
+      "url": "https://lumos.education/simulations",
+      "width": 1440,
+      "height": 900,
+      "description": "Public simulation library with subject and grade filters",
+      "source": "https://lumos.education/simulations",
+      "httpStatus": 200,
+      "pageTitle": "Mô phỏng · LumosEdu",
+      "errors": []
+    },
+    {
+      "product": "lumos-edu",
+      "file": "03-advanced-library.png",
+      "url": "https://lumos.education/simulations",
+      "width": 1440,
+      "height": 900,
+      "action": "advanced",
+      "description": "Advanced-level simulation library filter",
+      "source": "https://lumos.education/simulations?level=advanced",
+      "httpStatus": 200,
+      "pageTitle": "Mô phỏng · LumosEdu",
+      "errors": []
+    },
+    {
+      "product": "lumos-edu",
+      "file": "04-mars-game.png",
+      "url": "https://lumos.education/game",
+      "width": 1440,
+      "height": 900,
+      "description": "Public Mars game introduction; play requires login",
+      "source": "https://lumos.education/game",
+      "httpStatus": 200,
+      "pageTitle": "Trò chơi · LumosEdu",
+      "errors": []
+    },
+    {
+      "product": "lumos-edu",
+      "file": "05-landing-mobile.png",
+      "url": "https://lumos.education/",
+      "width": 390,
+      "height": 844,
+      "description": "Mobile public landing page",
+      "source": "https://lumos.education/",
+      "httpStatus": 200,
+      "pageTitle": "LumosEdu",
+      "errors": []
+    },
+    {
+      "product": "kopymatch",
+      "file": "01-landing-desktop.png",
+      "url": "https://kopymatch.com/",
+      "width": 1440,
+      "height": 900,
+      "description": "Public landing page and positioning",
+      "source": "https://kopymatch.com/",
+      "httpStatus": 200,
+      "pageTitle": "KopyMatch – Transparent Leaderboard & Marketplace",
+      "errors": []
+    },
+    {
+      "product": "kopymatch",
+      "file": "02-leaderboard.png",
+      "url": "https://kopymatch.com/leaderboard/propfirm",
+      "width": 1440,
+      "height": 900,
+      "description": "Public PropFirm leaderboard; values are site content, not verified outcomes",
+      "source": "https://kopymatch.com/leaderboard/propfirm",
+      "httpStatus": 200,
+      "pageTitle": "Leaderboard – Bảng xếp hạng minh bạch | KopyMatch",
+      "errors": []
+    },
+    {
+      "product": "kopymatch",
+      "file": "03-marketplace.png",
+      "url": "https://kopymatch.com/marketplace",
+      "width": 1440,
+      "height": 900,
+      "description": "Public marketplace listing and trust summaries; seller data is not independently verified",
+      "source": "https://kopymatch.com/marketplace",
+      "httpStatus": 200,
+      "pageTitle": "Marketplace - Signals, Advisors, Bots | KopyMatch",
+      "errors": []
+    },
+    {
+      "product": "kopymatch",
+      "file": "04-listing-detail.png",
+      "url": "https://kopymatch.com/marketplace/products/sig-3",
+      "width": 1440,
+      "height": 900,
+      "description": "Public signal listing detail; performance figures are seller-provided",
+      "source": "https://kopymatch.com/marketplace/products/sig-3",
+      "httpStatus": 200,
+      "pageTitle": "KopyMatch – Leaderboard & Marketplace minh bạch",
+      "errors": []
+    },
+    {
+      "product": "kopymatch",
+      "file": "05-landing-mobile.png",
+      "url": "https://kopymatch.com/",
+      "width": 390,
+      "height": 844,
+      "description": "Mobile public landing page",
+      "source": "https://kopymatch.com/",
+      "httpStatus": 200,
+      "pageTitle": "KopyMatch – Transparent Leaderboard & Marketplace",
+      "errors": []
+    }
+  ]
+}
