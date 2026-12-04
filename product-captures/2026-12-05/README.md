@@ -33,3 +33,7 @@ Dashboard and Kopy AI redirect to sign-in. Public leaderboard rankings, seller m
 - Select the strongest screens for the case study and retain these PNG masters.
 - If core authenticated workflows are needed, use an authorized demo account with synthetic data; do not commit credentials or session files.
 - Check each selected screenshot for private records, credentials and third-party publication restrictions before copying it into `portfolio-site/public/03-innovate/`.
+
+## PathPlanner AI disclosure note
+
+On 5 December 2026, Linh confirmed that `dev@pathplanner.ai` visible in the PathPlanner AI screenshots is a fake email used as demo data and may remain visible in the portfolio. This approval applies to that address; review any other visible account, CV, chat or job data separately before publication.
