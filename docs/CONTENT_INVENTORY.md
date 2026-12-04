@@ -20,13 +20,14 @@ Inventory of content and media currently present in application source. This is 
 ## 02 — Learn
 - RMIT University / Digital Marketing education material and RMIT logo.
 - DCC · Dragon Capital: “Making investing feel within reach.”; Digital Video category winner; strategy and brand storytelling; team pitch video.
-- DMSP · Eucerin Skin Diary: “A skincare checklist for the years before 30.”; second place; IMC strategy and AI Skin Diary; storyboard, team presentation, video, and prototype links.
+- DMSP · Eucerin Skin Diary: “A skincare checklist for the years before 30.”; second place; IMC strategy and AI Skin Diary; storyboard, team presentation, video, prototype links, and a supplied Figma screen overview.
 - Creative pages: Adobe Illustrator, Adobe Photoshop, Figma, and Adobe Premiere Pro.
 - Illustrator coursework: Quidditch infographic and sketch, music illustration, character stamp study. Photoshop: Fanta campaign poster exercise.
-- Missing content/assets explicitly noted in source: Figma prototype screen captures; a storyboard is currently used only as project context. The Premiere page does not identify the editing software used.
+- The Figma gallery now includes an overview of Eucerin prototype screens; individual screen captures are not yet archived. The storyboard is used only as project context. The Premiere page does not identify the editing software used.
 - Media includes project recognition, storyboard, presentation, coursework, and video thumbnail assets. Video IDs: ry32kiSDDKQ, GUkFnAS8V04.
 
 ## 03 — Innovate
+- PathPlanner AI: prototype landing, onboarding, skill gap, roadmap, mock interview, and Pattie chatbot screens supplied by Linh; the six local PNGs appear in the Innovate case study. The skill-gap percentage is sample interface data, not a measured outcome.
 - AhaFood.ai: course concept for direct-to-customer channels for small food businesses; persona, insights, selected Figma screens; campaign slides.
 - MET EV: Marketing Challengers Season 12; Top 30; research, strategy, IMC planning, and campaign mock-ups; certificate.
 - Zest Aroma: Social Business Creation 9th edition; agricultural by-product upcycling; business model/research/marketing work; semi-final and completion certificate.
@@ -42,7 +43,8 @@ Inventory of content and media currently present in application source. This is 
 - rmit-event.jpg is retained in this chapter's public assets; it is not currently referenced by chapter data.
 
 ## Known gaps and preserved variants
-- Figma prototype screen captures are needed for the Figma gallery, as stated on the page.
+- The Eucerin Figma overview is present; separate readable captures of individual prototype screens are still needed for a detailed walkthrough.
+- Lumos Edu and KopyMatch public-page PNG captures are preserved in `product-captures/2026-12-05/` outside the deployed app. They have not yet been selected for the public case studies. Their login-gated workflows were not captured.
 - Some resized and original image variants are both retained. They were not removed during organization.
 - The rmit-event.jpg image and other unreferenced media are retained pending confirmation; no portfolio claims or media have been fabricated.
 
@@ -66,6 +68,7 @@ Inventory of content and media currently present in application source. This is 
 - 02-learn/dcc-team-presentation.jpg
 - 02-learn/dmsp-eucerin-storyboard.png
 - 02-learn/dmsp-video-thumb.jpg
+- 02-learn/eucerin-figma-overview.png
 - 02-learn/rmit-university-logo.svg
 
 ### 03 — Innovate
@@ -73,6 +76,12 @@ Inventory of content and media currently present in application source. This is 
 - 03-innovate/certificates/zest-aroma-sbc-certificate.pdf
 - 03-innovate/met-top30-certificate-800.jpg
 - 03-innovate/met-top30-certificate.jpg
+- 03-innovate/pathplanner-ai/01-landing.png
+- 03-innovate/pathplanner-ai/02-onboarding.png
+- 03-innovate/pathplanner-ai/03-skill-gap.png
+- 03-innovate/pathplanner-ai/04-roadmap.png
+- 03-innovate/pathplanner-ai/05-interview.png
+- 03-innovate/pathplanner-ai/06-chatbot.png
 - 03-innovate/vsic-team-700.jpg
 - 03-innovate/vsic-team-presentation-700.jpg
 - 03-innovate/vsic-team-presentation.jpg
