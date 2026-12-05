@@ -34,7 +34,10 @@ export const learnProjects: PortfolioProject[] = [
     challenge: "Explore a useful skincare checklist for women approaching age 30 in the Eucerin client context.",
     contribution: "Created one video component for the pitching assignment. The video is not the full pitch.",
     cover: { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin campaign storyboard showing a woman preparing a skincare checklist and exploring a product", caption: "Skincare checklist storyboard." },
-    gallery: [{ src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin campaign storyboard showing a woman preparing a skincare checklist and exploring a product", caption: "Skincare checklist storyboard." }],
+    gallery: [
+      { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin campaign storyboard showing a woman preparing a skincare checklist and exploring a product", caption: "Skincare checklist storyboard." },
+      { src: "/02-learn/eucerin-figma-overview.png", alt: "Overview of Eucerin Skin Diary Figma prototype screens, including landing, diary, analysis, and location views", caption: "Eucerin Skin Diary · Figma prototype screen overview supplied by Linh." },
+    ],
     video: { id: "GUkFnAS8V04", title: "Eucerin interview video component by Khanh Linh Nguyen", caption: "One video component made for the DMSP pitching assignment." },
     links: [
       { label: "View DMSP pitch slides", href: "https://canva.link/fw0fyb1gy5db38q" },

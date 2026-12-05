@@ -184,7 +184,7 @@ The proposed screens are a capture checklist, not a claim that these features al
 
 - Target 5–8 distinct screenshots per substantial product, adjusted to its real scope; avoid padding with duplicates.
 - Capture the landing page, main flow, meaningful interaction states and final output where available.
-- Use consistent desktop viewport dimensions (suggested 1440 × 900); capture mobile screens only if mobile is supported and meaningful.
+- Use consistent desktop viewport dimensions (suggested 1440 × 900). For Lumos Edu and KopyMatch, use desktop product imagery only; their existing mobile captures remain archival and are not case-study gallery selections.
 - Capture full pages or specific elements where more readable than viewport screenshots.
 - Use synthetic/demo data and authorized accounts; mask PII, credentials, private URLs and confidential records before publishing.
 - Preserve original screenshots as PNG; generate optimized WebP/AVIF display copies when helpful. Keep text legible.

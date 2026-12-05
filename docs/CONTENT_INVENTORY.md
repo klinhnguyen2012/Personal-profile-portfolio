@@ -27,8 +27,10 @@ Inventory of content and media currently present in application source. This is 
 - Media includes project recognition, storyboard, presentation, coursework, and video thumbnail assets. Video IDs: ry32kiSDDKQ, GUkFnAS8V04.
 
 ## 03 — Innovate
+- Lumos Edu: a public-interface case study with landing, simulation library and Mars game introduction captures. Linh supplied Business Analyst contribution details covering requirements, stakeholder engagement, UX specifications, product coordination and potential pilot outreach. The gallery describes visible screens only.
+- KopyMatch: a public-interface case study with landing, leaderboard, marketplace and listing-detail captures. Linh supplied Co-Founder/Product/QA contribution details covering the initial proposed AI verification concept, evaluation, testing and pitching. The gallery does not show that proposed verification flow. Seller performance figures are displayed interface data, not verified outcomes.
 - PathPlanner AI: prototype landing, onboarding, skill gap, roadmap, mock interview, and Pattie chatbot screens supplied by Linh; the six local PNGs appear in the Innovate case study. The skill-gap percentage is sample interface data, not a measured outcome.
-- AhaFood.ai: course concept for direct-to-customer channels for small food businesses; persona, insights, selected Figma screens; campaign slides.
+- AhaFood.ai: course team project using AhaFood.ai as the client product; customer persona, insights, and Figma mockups for functions 1, 4, and 5. Six 596px-wide Canva slide previews are preserved in `portfolio-site/public/03-innovate/ahafood-ai/` from the linked course presentation (slides 7, 8, 10, 11, 14, and 15). These are presentation previews, not production app screenshots; the full Figma design and campaign deck remain linked from the case study.
 - MET EV: Marketing Challengers Season 12; Top 30; research, strategy, IMC planning, and campaign mock-ups; certificate.
 - Zest Aroma: Social Business Creation 9th edition; agricultural by-product upcycling; business model/research/marketing work; semi-final and completion certificate.
 - EcoRope: VSIC · SwinBiz; polypropylene fiber waste rope concept; campaign and customer-journey work; finalist; team/presentation images and video.
@@ -44,7 +46,9 @@ Inventory of content and media currently present in application source. This is 
 
 ## Known gaps and preserved variants
 - The Eucerin Figma overview is present; separate readable captures of individual prototype screens are still needed for a detailed walkthrough.
-- Lumos Edu and KopyMatch public-page PNG captures are preserved in `product-captures/2026-12-05/` outside the deployed app. They have not yet been selected for the public case studies. Their login-gated workflows were not captured.
+- Lumos Edu and KopyMatch public-page PNG masters are preserved in `portfolio-site/public/product-captures/2026-12-05/`. Approved desktop copies are used in their Innovate case studies: Lumos landing, library and Mars-game introduction; KopyMatch landing, leaderboard, marketplace and listing detail. Lumos Advanced library and both mobile captures are not selected for case-study galleries. Login-gated workflows were not captured. See the capture README for exact captions and claim limits.
+- Lumos Edu and KopyMatch case studies should use desktop imagery only, per Linh's direction. Their mobile landing captures are archival and excluded from the case-study galleries.
+- The LumosEdu × ISHCMC Canva presentation provides additional catalog and 3D lab/demo imagery. Five low-resolution page previews (pages 3, 4, 6, 10 and 11) are stored in `portfolio-site/public/product-captures/2026-12-05/lumos-edu/canva-reference/`; see that folder's parent README for provenance and captions. Full-resolution source media is still needed before featuring these images in the portfolio.
 - Some resized and original image variants are both retained. They were not removed during organization.
 - The rmit-event.jpg image and other unreferenced media are retained pending confirmation; no portfolio claims or media have been fabricated.
 
@@ -76,6 +80,13 @@ Inventory of content and media currently present in application source. This is 
 - 03-innovate/certificates/zest-aroma-sbc-certificate.pdf
 - 03-innovate/met-top30-certificate-800.jpg
 - 03-innovate/met-top30-certificate.jpg
+- 03-innovate/lumos-edu/01-landing-desktop.png
+- 03-innovate/lumos-edu/02-simulation-library.png
+- 03-innovate/lumos-edu/03-mars-game.png
+- 03-innovate/kopymatch/01-landing-desktop.png
+- 03-innovate/kopymatch/02-leaderboard.png
+- 03-innovate/kopymatch/03-marketplace.png
+- 03-innovate/kopymatch/04-listing-detail.png
 - 03-innovate/pathplanner-ai/01-landing.png
 - 03-innovate/pathplanner-ai/02-onboarding.png
 - 03-innovate/pathplanner-ai/03-skill-gap.png

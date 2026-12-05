@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { FutureProject, PortfolioProject } from "../lib/projects";
-import { getImageDimensions } from "../lib/image-dimensions";
+import ProjectGallery from "./ProjectGallery";
 
 const sectionNames = {
   learn: "Learn",
@@ -21,7 +20,7 @@ export default function ProjectDetail({
   if (!item) return null;
 
   return (
-    <main className="project-detail-page">
+    <main className={`project-detail-page${project && !project.gallery?.length && !project.video ? " project-detail-page--text-only" : ""}`}>
       <div className="project-detail-frame">
         <Link className="project-detail-back" href={`/#${item.section}`}>← Back to {sectionNames[item.section]}</Link>
         <div className="project-detail-meta">
@@ -45,24 +44,7 @@ export default function ProjectDetail({
             )}
 
             {project.gallery && project.gallery.length > 0 && (
-              <section className="project-detail-gallery" aria-label="Project work samples">
-                {project.gallery.map((image) => (
-                  <figure key={image.src}>
-                    {image.src.endsWith(".pdf") ? (
-                      <iframe src={`${image.src}#toolbar=0&navpanes=0`} title={image.alt} loading="lazy" />
-                    ) : (
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        {...getImageDimensions(image.src)}
-                        sizes="(max-width: 42rem) 100vw, 50vw"
-                        loading="lazy"
-                      />
-                    )}
-                    <figcaption>{image.caption}</figcaption>
-                  </figure>
-                ))}
-              </section>
+              <ProjectGallery images={project.gallery} />
             )}
 
             {project.video && (

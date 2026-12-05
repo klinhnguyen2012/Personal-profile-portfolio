@@ -1,0 +1,207 @@
+[
+  {
+    "name": "reference-desktop",
+    "url": "https://slavislaveev.com/",
+    "title": "Slavi Slaveev | IT Specialist",
+    "viewport": [
+      1440,
+      900
+    ],
+    "document": [
+      1440,
+      900
+    ],
+    "bodyFont": "Onest, sans-serif",
+    "bodyBackground": "rgb(248, 251, 249)",
+    "headings": [],
+    "links": [
+      "HighlightsHighlights",
+      "A little more personalAbout me",
+      "More ProjectsProjects"
+    ]
+  },
+  {
+    "name": "reference-language-bg",
+    "nav": "Акценти\n|\nМалко по-лично\n|\nОще проекти"
+  },
+  {
+    "name": "reference-tablet",
+    "url": "https://slavislaveev.com/",
+    "title": "Slavi Slaveev | IT Specialist",
+    "viewport": [
+      820,
+      1180
+    ],
+    "document": [
+      820,
+      1180
+    ],
+    "bodyFont": "Onest, sans-serif",
+    "bodyBackground": "rgb(248, 251, 249)",
+    "headings": [],
+    "links": [
+      "HighlightsHighlights",
+      "A little more personalAbout me",
+      "More ProjectsProjects"
+    ]
+  },
+  {
+    "name": "reference-mobile",
+    "url": "https://slavislaveev.com/",
+    "title": "Slavi Slaveev | IT Specialist",
+    "viewport": [
+      390,
+      844
+    ],
+    "document": [
+      390,
+      2235
+    ],
+    "bodyFont": "Onest, sans-serif",
+    "bodyBackground": "rgb(248, 251, 249)",
+    "headings": [],
+    "links": [
+      "HighlightsHighlights",
+      "A little more personalAbout me",
+      "More ProjectsProjects"
+    ]
+  },
+  {
+    "name": "local-desktop",
+    "url": "http://localhost:5173/",
+    "title": "Khanh Linh Nguyen — Product Manager & Business Analyst",
+    "viewport": [
+      1440,
+      900
+    ],
+    "document": [
+      1440,
+      11274
+    ],
+    "bodyFont": "Arial, Helvetica, sans-serif",
+    "bodyBackground": "rgb(245, 241, 232)",
+    "headings": [
+      {
+        "text": "Portfolio",
+        "font": "Impact, \"Arial Narrow\", sans-serif",
+        "size": "168px",
+        "weight": "900"
+      },
+      {
+        "text": "Products I’m building.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "70.4px",
+        "weight": "400"
+      },
+      {
+        "text": "Who is Linh?.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "96px",
+        "weight": "400"
+      },
+      {
+        "text": "Learn.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "128px",
+        "weight": "400"
+      },
+      {
+        "text": "Innovate.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "102.4px",
+        "weight": "400"
+      },
+      {
+        "text": "Network.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "102.4px",
+        "weight": "400"
+      }
+    ],
+    "links": [
+      "01Who is Linh?",
+      "02Learn",
+      "03Innovate",
+      "04Network",
+      "05Horizon",
+      "01Who is Linh?Digital Marketing graduate bringing customer insight to AI project delivery, product development, and business analysis.",
+      "02LearnCoursework and academic projects that shaped my approach.",
+      "03InnovateProduct and business challenges explored through research, strategy, and teamwork.",
+      "04NetworkExperience built through internships and collaboration.",
+      "05HorizonPersonal projects, experiments, and what I want to explore next.",
+      "Who is Linh?",
+      "Experience",
+      "Selected work",
+      "Education"
+    ]
+  },
+  {
+    "name": "local-mobile",
+    "url": "http://localhost:5173/",
+    "title": "Khanh Linh Nguyen — Product Manager & Business Analyst",
+    "viewport": [
+      390,
+      844
+    ],
+    "document": [
+      417,
+      12505
+    ],
+    "bodyFont": "Arial, Helvetica, sans-serif",
+    "bodyBackground": "rgb(245, 241, 232)",
+    "headings": [
+      {
+        "text": "Portfolio",
+        "font": "Impact, \"Arial Narrow\", sans-serif",
+        "size": "58.5px",
+        "weight": "900"
+      },
+      {
+        "text": "Products I’m building.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "40px",
+        "weight": "400"
+      },
+      {
+        "text": "Who is Linh?.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "54.6px",
+        "weight": "400"
+      },
+      {
+        "text": "Learn.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "74.1px",
+        "weight": "400"
+      },
+      {
+        "text": "Innovate.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "58.5px",
+        "weight": "400"
+      },
+      {
+        "text": "Network.",
+        "font": "Georgia, \"Times New Roman\", serif",
+        "size": "58.5px",
+        "weight": "400"
+      }
+    ],
+    "links": [
+      "01Who is Linh?",
+      "02Learn",
+      "03Innovate",
+      "04Network",
+      "05Horizon",
+      "01Who is Linh?Digital Marketing graduate bringing customer insight to AI project delivery, product development, and business analysis.",
+      "02LearnCoursework and academic projects that shaped my approach.",
+      "03InnovateProduct and business challenges explored through research, strategy, and teamwork.",
+      "04NetworkExperience built through internships and collaboration.",
+      "05HorizonPersonal projects, experiments, and what I want to explore next.",
+      "Who is Linh?",
+      "Experience",
+      "Selected work",
+      "Education"
+    ]
+  }
+]

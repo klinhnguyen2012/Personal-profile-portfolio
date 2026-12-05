@@ -1,6 +1,6 @@
 # CR-12 — LINH Interactive Editorial Portfolio
 
-**Status:** Approved design direction; implementation pending  
+**Status:** Approved design direction; dark cinematic hybrid selected; implementation pending
 **Scope:** Hero, navigation, chapter layouts, interaction system and responsive behavior  
 **Related:** `docs/PORTFOLIO_CHANGE_REQUESTS.md` (CR-01–11, if present)
 
@@ -23,7 +23,7 @@ The reference at https://slavislaveev.com/ is inspiration for responsive interac
 - Keep professional identity visible in the default state. Reuse approved name, role and positioning; do not invent a new job title.
 - Keep contact, CV and social links compact. Only render verified destinations.
 - Use a restrained neutral palette and one accent color, consistent with the existing portfolio. Do not assume the reference site's green palette is required.
-- Use responsive typography (`clamp`), consistent grid alignment and restrained shadows. No decorative card deck or mandatory background video.
+- Use responsive typography (`clamp`), consistent grid alignment and restrained shadows. A selected chapter may open a collection of interactive project/content cards; do not reproduce the reference's exact fan composition. No mandatory background video.
 
 ### Navigation mapping
 
@@ -46,11 +46,13 @@ Preview headings are proposed copy, not new factual claims. Preserve existing ap
 | Pointer moves | Soft cursor-following spotlight; optional subtle image parallax within the preview |
 | Pointer leaves | Smoothly restore the default state after a brief transition; avoid flickering when crossing letters |
 | Keyboard focus | Provide the same meaningful preview as hover and a visible focus indicator |
-| Click / Enter | Navigate to the relevant chapter using a real link; optional shared-layout transition |
-| Touch | Offer accessible tap-based chapter selection/navigation without requiring hover; provide an explicit entry link if first tap selects a preview |
+| Click / Enter on ABOUT/L/I/N/H | Open a chapter-specific collection of real project/content cards within the LINH index; each card links to its detail page, with an explicit Explore all chapter link |
+| Touch | Tap a chapter entry to open its card collection without requiring hover; cards and the direct chapter link remain individually tappable |
 | Reduced motion | Disable parallax, cursor tracking and large transitions; keep navigation and content changes functional |
 
 Use a single active-chapter state so typography, imagery and descriptions never disagree. Keep hit areas stable even when letters visually move. Avoid intrusive cursor replacements or animations that block navigation.
+
+**Owner refinement, 5 December 2026:** Linh selected the dark cinematic hybrid. Keep the current 192-frame cover as the first scroll scene and place the interactive LINH index immediately after it. A letter click opens a chapter collection instead of navigating immediately. Provide Back to LINH and Escape behavior with focus return. Header/direct chapter links still navigate in one step. The H01 visual proposal and precise review boundaries are in [`CHANGE-REQUEST.md`](CHANGE-REQUEST.md). This refinement supersedes the earlier click/touch wording in this brief.
 
 Suggested motion values (tune after visual testing): 200–350 ms text/preview transitions, gentle spring transforms, small positional shifts, low-opacity radial spotlight. Do not animate every element simultaneously.
 

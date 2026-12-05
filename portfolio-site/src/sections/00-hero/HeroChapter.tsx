@@ -10,8 +10,8 @@ export default function HeroChapter({ sections }: { sections: PortfolioSectionIn
           <p className="cover-script" aria-hidden="true">Creative</p>
           <h1 id="cover-title">Portfolio</h1>
           <p className="cover-name">Khanh Linh Nguyen</p>
-          <p className="cover-role">Product Manager <span aria-hidden="true">·</span> Business Analyst</p>
-          <p className="cover-tagline">A Digital Marketing graduate turning customer insight into product decisions.</p>
+          <p className="cover-role">AI Project Management <span aria-hidden="true">·</span> Product Development</p>
+          <p className="cover-tagline">Connecting business, people and technology to turn ideas into impactful AI solutions.</p>
         </div>
         <div className="cover-greeting" aria-label="Hello, I'm Linh">
           <span>Hello, I’m</span>
@@ -37,7 +37,7 @@ export default function HeroChapter({ sections }: { sections: PortfolioSectionIn
         </div>
         <div className="current-products-grid">
           {currentProducts.map((product, index) => (
-            <a className="current-product-card" href={product.href} key={product.name} target="_blank" rel="noreferrer" aria-label={`Open ${product.name} — ${product.kind}`}>
+            <a className="current-product-card" href={product.href} key={product.name} target={product.href.startsWith("/") ? undefined : "_blank"} rel={product.href.startsWith("/") ? undefined : "noreferrer"} aria-label={`Open ${product.name} — ${product.kind}`}>
               <span className="current-product-number">0{index + 1}</span>
               <span className="current-product-kind">{product.kind}<span aria-hidden="true"> ↗</span></span>
               <span className="current-product-name">{product.name}</span>

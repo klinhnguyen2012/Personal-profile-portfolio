@@ -81,9 +81,9 @@ export const learnPages: LearnPage[] = [
     logo: "/shared/tool-logos/creative/figma-96.png",
     intro: "Prototype work connected to the Eucerin Skin Diary concept and AhaFood.ai project.",
     gallery: [
+      { src: "/02-learn/eucerin-figma-overview.png", alt: "Overview of Eucerin Skin Diary Figma prototype screens", caption: "Eucerin Skin Diary · Figma prototype screen overview." },
       { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin Skin Diary campaign storyboard used as project context; this is not a Figma screen capture", caption: "Eucerin campaign storyboard · Context image, not a prototype screen." },
     ],
-    placeholder: "Figma prototype screen captures are needed to complete this gallery.",
     links: [
       { label: "Open Eucerin Skin Diary prototype", href: "https://www.figma.com/proto/RKsgC8onzgE8pRaxF5CApn/DMSP--Eucerin?node-id=1-45&p=f&t=36fbmd1AHp1WUIJS-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A45" },
       { label: "Open AhaFood.ai design", href: "https://www.figma.com/design/iHk8KeTdDMHdI42B9nww5l/SMMM-x-AHAFOOD-app?t=bcQoF4G7yLgyoX0R-1" },

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>H01 — Dark cinematic hybrid composition</title>
+  <style>
+    :root { --ink:#111111; --charcoal:#171717; --cream:#f5f1e8; --muted:#bbb5aa; --orange:#f04b35; --gold:#e9b949; }
+    * { box-sizing:border-box; }
+    html { background:var(--charcoal); }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--cream); }
+    .index { min-height:100svh; position:relative; overflow:hidden; background:radial-gradient(ellipse at 79% 39%,#3a302a 0%,transparent 32%),radial-gradient(ellipse at 15% 82%,#231d19 0%,transparent 38%),#171717; }
+    .index::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.14; background:repeating-radial-gradient(ellipse 62% 46% at 2% 96%,transparent 0 44px,rgba(245,241,232,.22) 45px 46px,transparent 47px 89px); }
+    .index::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 40%); }
+    .frame { position:relative; z-index:1; width:min(100% - 88px,1450px); min-height:100svh; margin:auto; display:flex; flex-direction:column; }
+    header { min-height:85px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid rgba(245,241,232,.19); font-size:13px; }
+    .brand { display:flex; align-items:center; gap:13px; font-weight:700; white-space:nowrap; }
+    .brand .seal { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(245,241,232,.72); border-radius:50%; font-family:Georgia,serif; font-size:13px; }
+    nav { display:flex; align-items:center; gap:28px; color:#dad4ca; white-space:nowrap; }
+    nav span:first-child { color:var(--cream); }
+    nav b { font-size:10px; color:var(--orange); margin-right:5px; }
+    .contact { white-space:nowrap; font-weight:700; border-bottom:1px solid var(--orange); padding:7px 0; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr); gap:clamp(44px,6vw,100px); flex:1; align-items:center; padding:50px 0 58px; }
+    .eyebrow { color:var(--orange); font-size:12px; font-weight:700; letter-spacing:.23em; text-transform:uppercase; margin-bottom:24px; }
+    .about { display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(245,241,232,.47); border-radius:100px; padding:13px 19px; font-weight:700; font-size:13px; letter-spacing:.08em; }
+    .about .arrow { color:var(--orange); font-size:18px; line-height:10px; }
+    .letters { display:flex; width:100%; justify-content:space-between; align-items:flex-end; gap:5px; margin:33px 0 14px; }
+    .letter { position:relative; flex:1; font-family:Impact,'Arial Narrow',sans-serif; font-size:clamp(138px,17.5vw,280px); line-height:.8; letter-spacing:-.06em; text-align:center; color:var(--cream); }
+    .letter:first-child { text-align:left; }
+    .letter:last-child { text-align:right; }
+    .labels { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:21px; padding-top:17px; border-top:1px solid rgba(245,241,232,.24); color:#d8d0c5; text-transform:uppercase; letter-spacing:.12em; font-size:10px; font-weight:700; }
+    .labels span { text-align:center; }
+    .labels span:first-child { text-align:left; }.labels span:last-child { text-align:right; }
+    .identity { margin-top:65px; color:var(--muted); font-size:14px; line-height:1.5; max-width:480px; }
+    .identity strong { color:var(--cream); display:block; font-size:15px; margin-bottom:6px; }
+    .preview-wrap { padding-top:30px; }
+    .preview-heading { min-height:155px; }
+    .preview-heading .count { color:var(--orange); font:700 11px Arial,sans-serif; letter-spacing:.18em; }
+    h1 { font:400 clamp(44px,4.5vw,68px)/.98 Georgia,'Times New Roman',serif; letter-spacing:-.055em; margin:12px 0 0; }
+    .preview { position:relative; height:clamp(360px,44vh,510px); border-radius:22px; overflow:hidden; background:#312f2e; border:1px solid rgba(245,241,232,.18); box-shadow:0 30px 70px rgba(0,0,0,.33),0 8px 22px rgba(0,0,0,.22); }
+    .preview::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.72)); }
+    .preview img { width:100%; height:100%; object-fit:cover; display:block; }
+    .portrait { object-position:center 61%; }.project { object-position:center center; }
+    .caption { position:absolute; z-index:1; bottom:24px; left:26px; right:26px; display:flex; justify-content:space-between; gap:12px; align-items:end; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .caption i { display:block; width:38px; height:38px; border:1px solid rgba(255,255,255,.65); border-radius:50%; font:normal 25px/35px Arial; text-align:center; }
+    .copy { display:flex; justify-content:space-between; gap:20px; align-items:end; padding-top:24px; }
+    .copy p { color:var(--muted); font-size:15px; line-height:1.5; max-width:340px; margin:0; }
+    .copy .cta { color:var(--cream); border-bottom:1px solid var(--orange); white-space:nowrap; padding-bottom:7px; font-size:13px; font-weight:700; }
+    footer { min-height:64px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(245,241,232,.19); color:#aca69d; font-size:11px; letter-spacing:.15em; text-transform:uppercase; }
+    .active-only { display:none; }
+    body[data-state="innovate"] .default-only { display:none; }
+    body[data-state="innovate"] .active-only { display:initial; }
+    body[data-state="innovate"] .preview-heading h1.active-only { display:block; }
+    body[data-state="innovate"] .copy p.active-only { display:block; }
+    body[data-state="innovate"] .letter.i { color:var(--orange); transform:translateY(-12px); text-shadow:0 18px 36px rgba(240,75,53,.16); }
+    body[data-state="innovate"] .labels span:nth-child(2) { color:var(--orange); }
+    body[data-state="innovate"] .preview { transform:rotate(1deg) translateY(-8px); }
+    .chapter-open { display:none; flex:1; flex-direction:column; justify-content:center; padding:42px 0 54px; }
+    body[data-state$="-open"] .layout { display:none; }
+    body[data-state$="-open"] .chapter-open { display:flex; }
+    button { font:inherit; cursor:pointer; }
+    .about { background:transparent; color:inherit; }
+    .letter { appearance:none; border:0; background:transparent; cursor:pointer; transition:color .25s ease,transform .25s ease; }
+    .letter:hover,.letter:focus-visible,.letter.is-active { color:var(--orange); transform:translateY(-12px); }
+    .letter:focus-visible,.about:focus-visible,.back-label:focus-visible { outline:2px solid var(--orange); outline-offset:5px; }
+    .back-label { align-self:flex-start; background:transparent; border:0; border-bottom:1px solid rgba(245,241,232,.5); cursor:pointer; }
+    .deck-grid:has(.deck-card:nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .deck-grid:has(.deck-card:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:920px; }
+    .deck-card { transition:transform .25s ease,box-shadow .25s ease; }
+    .deck-card:hover { transform:translateY(-15px) rotate(0deg); box-shadow:0 34px 54px rgba(0,0,0,.35); }
+    .deck-top { display:flex; justify-content:space-between; align-items:end; gap:30px; }
+    .deck-top .eyebrow { margin:0 0 15px; }
+    .deck-top h2 { margin:0; font:400 clamp(58px,6.2vw,92px)/.94 Georgia,'Times New Roman',serif; letter-spacing:-.055em; }
+    .deck-top p { max-width:320px; color:var(--muted); line-height:1.5; font-size:15px; margin:0 0 5px; }
+    .back-label { display:inline-block; margin-bottom:22px; color:#d9d2c7; border-bottom:1px solid rgba(245,241,232,.5); padding-bottom:7px; font-size:12px; font-weight:700; }
+    .deck-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; align-items:center; margin:44px 0 34px; }
+    .deck-card { min-width:0; overflow:hidden; background:#e8e3da; color:#181818; border-radius:17px; box-shadow:0 20px 42px rgba(0,0,0,.22); border:1px solid rgba(245,241,232,.6); }
+    .deck-card:nth-child(1) { transform:rotate(-2deg) translateY(13px); }
+    .deck-card:nth-child(2) { transform:rotate(1.3deg) translateY(-9px); }
+    .deck-card:nth-child(3) { transform:rotate(-.8deg) translateY(8px); }
+    .deck-card:nth-child(4) { transform:rotate(2deg) translateY(-11px); }
+    .deck-image { height:255px; background:#ede9e3; overflow:hidden; border-bottom:1px solid rgba(0,0,0,.12); }
+    .deck-image img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+    .deck-card:nth-child(1) .deck-image img { object-position:28% center; }
+    .deck-card:nth-child(4) .deck-image img { object-position:center top; }
+    .deck-body { min-height:125px; padding:18px 18px 16px; }
+    .deck-meta { color:#a53526; font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .deck-title { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:17px 0 5px; font:700 clamp(21px,2vw,29px)/1.04 Arial,Helvetica,sans-serif; letter-spacing:-.04em; }
+    .deck-title i { width:28px; height:28px; flex:0 0 28px; border:1px solid #38332e; border-radius:50%; font:normal 19px/25px Arial,sans-serif; text-align:center; }
+    .deck-role { font-size:11px; color:#5e5851; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .deck-bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:17px; border-top:1px solid rgba(245,241,232,.24); }
+    .deck-bottom p { margin:0; color:var(--muted); font-size:12px; }
+    .deck-bottom strong { font-size:13px; border-bottom:1px solid var(--orange); padding-bottom:7px; }
+    @media(max-width:900px) {
+      .frame { width:min(100% - 48px,1450px); }
+      nav { gap:12px; font-size:11px; }
+      .layout { grid-template-columns:1fr; align-content:center; gap:30px; }
+      .letters { max-width:720px; }
+      .letter { font-size:clamp(120px,22vw,220px); }
+      .identity { margin-top:26px; }
+      .preview-wrap { padding:0; display:grid; grid-template-columns:.72fr 1fr; column-gap:26px; align-items:center; }
+      .preview-heading { min-height:0; }
+      .preview { height:300px; grid-row:1/3; grid-column:2; }
+      .copy { display:block; padding-top:15px; }
+      .copy .cta { display:inline-block; margin-top:20px; }
+      .chapter-open { justify-content:center; }
+      .deck-grid,.deck-grid:has(.deck-card:nth-child(3):last-child),.deck-grid:has(.deck-card:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+      .deck-image { height:220px; }
+      .deck-card:nth-child(n) { transform:none; }
+    }
+    @media(max-width:600px) {
+      .frame { width:calc(100% - 36px); min-height:100svh; }
+      header { min-height:66px; }
+      nav { display:none; }
+      .layout { display:block; padding:31px 0 35px; }
+      .eyebrow { font-size:10px; margin-bottom:18px; }
+      .about { font-size:11px; padding:10px 14px; }
+      .letters { margin:27px 0 14px; gap:0; }
+      .letter { font-size:clamp(77px,22vw,122px); }
+      .labels { margin-top:10px; padding-top:12px; font-size:8px; letter-spacing:.05em; }
+      .identity { margin-top:29px; font-size:12px; }
+      .identity strong { font-size:13px; }
+      .preview-wrap { display:block; margin-top:38px; }
+      .preview-heading { margin-bottom:18px; }
+      h1 { font-size:42px; max-width:300px; }
+      .preview { height:250px; border-radius:16px; }
+      .copy { display:flex; padding-top:18px; }
+      .copy p { font-size:12px; }
+      .copy .cta { font-size:11px; margin:0; }
+      footer { min-height:52px; font-size:9px; }
+      .chapter-open { padding:26px 0 34px; }
+      .back-label { font-size:11px; }
+      .deck-top { display:block; }
+      .deck-top h2 { font-size:52px; }
+      .deck-top p { font-size:12px; margin-top:15px; }
+      .deck-grid,.deck-grid:has(.deck-card:nth-child(3):last-child),.deck-grid:has(.deck-card:nth-child(2):last-child) { display:grid; grid-template-columns:1fr; gap:16px; margin:29px 0; }
+      .deck-card { display:grid; grid-template-columns:41% 59%; min-height:142px; }
+      .deck-image { height:100%; min-height:142px; border-bottom:0; border-right:1px solid rgba(0,0,0,.1); }
+      .deck-body { min-height:0; padding:15px 13px; }
+      .deck-title { margin:14px 0 8px; font-size:20px; }
+      .deck-title i { width:24px; height:24px; flex-basis:24px; font-size:16px; line-height:21px; }
+      .deck-role { font-size:10px; white-space:normal; }
+      .deck-bottom { align-items:start; }
+      .deck-bottom p,.deck-bottom strong { font-size:10px; }
+    }
+    body:not([data-state="innovate"]) .copy .active-only { display:none; }
+    body[data-state="innovate"] .copy .default-only { display:none; }
+  </style>
+</head>
+<body>
+  <main class="index">
+    <div class="frame">
+      <header>
+        <div class="brand"><span class="seal">KL</span><span>Khanh Linh Nguyen</span></div>
+        <nav aria-label="Proposed chapter navigation"><span><b>01</b> Who is Linh?</span><span><b>02</b> Learn</span><span><b>03</b> Innovate</span><span><b>04</b> Network</span><span><b>05</b> Horizon</span></nav>
+        <div class="contact">Contact ↗</div>
+      </header>
+      <div class="layout">
+        <div class="left">
+          <div class="eyebrow">Interactive chapter index / 05 chapters</div>
+          <button class="about" type="button" data-chapter="about">ABOUT <span class="arrow">↗</span></button>
+          <div class="letters" aria-label="LINH">
+            <button class="letter l" type="button" data-chapter="learn" aria-label="Open Learn cards">L</button><button class="letter i" type="button" data-chapter="innovate" aria-label="Open Innovate cards">I</button><button class="letter n" type="button" data-chapter="network" aria-label="Open Network cards">N</button><button class="letter h" type="button" data-chapter="horizon" aria-label="Open Horizon cards">H</button>
+          </div>
+          <div class="labels"><span>Learn</span><span>Innovate</span><span>Network</span><span>Horizon</span></div>
+          <div class="identity"><strong>Khanh Linh Nguyen</strong>AI Project Management · Product Development<br />Connecting business, people and technology.</div>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview-heading"><span class="count default-only">01 / ABOUT</span><span class="count active-only">03 / INNOVATE</span><h1 class="default-only">A little about me.</h1><h1 class="active-only">From ideas<br />to products.</h1></div>
+          <div class="preview">
+            <img class="portrait default-only" src="../../portfolio-site/public/00-hero/night-portrait-900.jpg" alt="Proposed About preview using Linh portrait" />
+            <img class="project active-only" src="../../portfolio-site/public/03-innovate/pathplanner-ai/03-skill-gap.png" alt="Proposed Innovate preview using PathPlanner AI screenshot" />
+            <div class="caption"><span class="default-only">WHO IS LINH? · PORTRAIT</span><span class="active-only">INNOVATE · PATHPLANNER AI</span><i>↗</i></div>
+          </div>
+          <div class="copy"><p class="default-only">Explore the person and approach behind the work.</p><p class="active-only">AI products, prototypes and innovation challenges.</p><span class="cta default-only">Explore About ↗</span><span class="cta active-only">Explore Innovate ↗</span></div>
+        </div>
+      </div>
+      <div class="chapter-open" aria-live="polite" aria-label="Selected chapter cards">
+        <button class="back-label" type="button">← Back to LINH</button>
+        <div class="deck-top"><div><div class="eyebrow" id="deck-eyebrow"></div><h2 id="deck-heading"></h2></div><p id="deck-intro"></p></div>
+        <div class="deck-grid" id="deck-grid"></div>
+        <div class="deck-bottom"><p id="deck-note"></p><strong id="deck-action"></strong></div>
+      </div>
+      <footer><span>Scroll to explore ↓</span><span>Design preview · H01</span></footer>
+    </div>
+  </main>
+  <script>
+    // Design-only interaction prototype. The Next.js app is unchanged until H02 approval.
+    const assets = "../../portfolio-site/public";
+    const chapters = {
+      about: { number:"01", name:"About", heading:"The person behind the work.", intro:"A quick way into Linh's perspective, approach and tools.", note:"Profile, approach and toolbox", preview:"00-hero/night-portrait-900.jpg", previewHeading:"The person behind the work.", cards:[
+        ["Profile","Who is Linh?","AI Project Management · Product Development","00-hero/night-portrait-900.jpg"],
+        ["Approach","How I work","Connecting business, people and technology","00-hero/frames/frame_0092.avif"],
+        ["Toolbox","Tools & methods","Explore the existing toolbox","shared/tool-logos/creative/figma.png"]] },
+      learn: { number:"02", name:"Learn", heading:"Curiosity in practice.", intro:"Campaign work, prototypes and selected design exercises from coursework.", note:"Three selected learning stories", preview:"02-learn/dcc-recognition.jpg", previewHeading:"Learn by making.", cards:[
+        ["Course project","Dragon Capital","Digital Video pitching winner","02-learn/dcc-recognition.jpg"],
+        ["Course project","Eucerin Skin Diary","Storyboard, video component & prototype context","02-learn/eucerin-figma-overview.png"],
+        ["Class exercises","Design & media work","Illustrator and Photoshop exercises","02-learn/coursework/quidditch-infographic-optimized.jpg"]] },
+      innovate: { number:"03", name:"Innovate", heading:"Ideas in motion.", intro:"Product interfaces, prototypes and course concepts. Open a case study for the full story.", note:"Four featured stories shown · Additional projects in Innovate", preview:"03-innovate/pathplanner-ai/03-skill-gap.png", previewHeading:"From ideas to products.", cards:[
+        ["Public interface","Lumos Edu","Business Analyst","03-innovate/lumos-edu/02-simulation-library.png"],
+        ["Public interface","KopyMatch","Co-Founder, Product & QA","03-innovate/kopymatch/03-marketplace.png"],
+        ["Prototype","PathPlanner AI","Product / Business Analysis","03-innovate/pathplanner-ai/04-roadmap.png"],
+        ["Course mockups","AhaFood.ai","Persona, insights & Figma mockups","03-innovate/ahafood-ai/04-aha-assistant.png"]] },
+      network: { number:"04", name:"Network", heading:"Work with people.", intro:"Two internship experiences spanning content planning and field marketing.", note:"Two selected experiences", preview:"04-network/ly-gia-vien-field-event-700.jpg", previewHeading:"Where collaboration happens.", cards:[
+        ["Content marketing internship","The Merry Luxury","Storytelling and social planning","04-network/merry-content-calendar-750.jpg"],
+        ["Field marketing internship","LY Gia Vien","Planning, creative and event work","04-network/ly-gia-vien-field-event-700.jpg"]] },
+      horizon: { number:"05", name:"Horizon", heading:"Beyond the brief.", intro:"A personal club project shown through the event and its design process.", note:"One project · Three views of the work", preview:"05-horizon/billiards-club-event-720.jpg", previewHeading:"What comes next.", cards:[
+        ["Event experience","RMIT Billiards Club","Booth during the event","05-horizon/billiards-club-event-720.jpg"],
+        ["Concept process","Booth concept","Layout and activity sketch","05-horizon/billiards-booth-sketch-600.jpg"],
+        ["Production process","Standee structure","Booth structure sketch","05-horizon/booth-standee-sketch-600.jpg"]] }
+    };
+    const escapeHtml = value => value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+    function preview(chapter) {
+      const item = chapters[chapter];
+      document.querySelectorAll(".letter").forEach(button => button.classList.toggle("is-active", button.dataset.chapter === chapter));
+      document.querySelector(".preview-heading").innerHTML = `<span class="count">${item.number} / ${item.name.toUpperCase()}</span><h1>${escapeHtml(item.previewHeading)}</h1>`;
+      document.querySelector(".preview").innerHTML = `<img src="${assets}/${item.preview}" alt="${escapeHtml(item.name)} chapter preview" /><div class="caption"><span>${item.name.toUpperCase()} · SELECTED WORK</span><i>↗</i></div>`;
+      document.querySelector(".copy").innerHTML = `<p>${escapeHtml(item.intro)}</p><span class="cta">Open ${escapeHtml(item.name)} cards ↗</span>`;
+    }
+    function openChapter(chapter) {
+      const item = chapters[chapter];
+      preview(chapter);
+      document.body.dataset.state = `${chapter}-open`;
+      document.getElementById("deck-eyebrow").textContent = `${item.number} / ${item.name} · Selected work`;
+      document.getElementById("deck-heading").textContent = item.heading;
+      document.getElementById("deck-intro").textContent = item.intro;
+      document.getElementById("deck-note").textContent = item.note;
+      document.getElementById("deck-action").textContent = `Explore all ${item.name} ↗`;
+      document.getElementById("deck-grid").innerHTML = item.cards.map((card,index) => `<article class="deck-card"><div class="deck-image"><img src="${assets}/${card[3]}" alt="${escapeHtml(card[1])} work sample" /></div><div class="deck-body"><div class="deck-meta">${String(index+1).padStart(2,"0")} / ${escapeHtml(card[0])}</div><div class="deck-title">${escapeHtml(card[1])} <i>↗</i></div><div class="deck-role">${escapeHtml(card[2])}</div></div></article>`).join("");
+    }
+    document.querySelectorAll("[data-chapter]").forEach(button => {
+      button.addEventListener("mouseenter", () => { if (!document.body.dataset.state?.endsWith("-open")) preview(button.dataset.chapter); });
+      button.addEventListener("focus", () => { if (!document.body.dataset.state?.endsWith("-open")) preview(button.dataset.chapter); });
+      button.addEventListener("click", () => openChapter(button.dataset.chapter));
+    });
+    document.querySelector(".back-label").addEventListener("click", () => { document.body.dataset.state=""; preview("about"); document.querySelector("[data-chapter=about]").focus(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && document.body.dataset.state?.endsWith("-open")) document.querySelector(".back-label").click(); });
+  </script>
+</body>
+</html>
