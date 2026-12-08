@@ -4,7 +4,7 @@ import { networkFutureProject, networkProjects } from "../sections/04-network/pr
 import { horizonFutureProject, horizonProjects } from "../sections/05-horizon/project-content";
 import type { FutureProject, PortfolioProject } from "./project-types";
 
-export type { FutureProject, PortfolioProject, PortfolioSection, ProjectLink, ProjectMedia } from "./project-types";
+export type { CompetitionRecognition, FutureProject, PortfolioProject, PortfolioSection, ProjectLink, ProjectMedia } from "./project-types";
 
 export const projects: PortfolioProject[] = [
   ...learnProjects,

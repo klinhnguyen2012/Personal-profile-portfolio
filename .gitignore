@@ -1,5 +1,6 @@
 # Local planning notes and working specs
 docs/superpowers/
+.local-agents/
 
 # Local Python virtual environment
 .venv/

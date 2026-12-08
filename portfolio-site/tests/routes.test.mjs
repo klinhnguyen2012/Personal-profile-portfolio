@@ -4,6 +4,8 @@ import test from "node:test";
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:5173";
 const routes = [
   "/",
+  "/about",
+  "/learn/rmit-university",
   "/learn/dcc-dragon-capital",
   "/learn/illustrator",
   "/projects/dragon-capital",
@@ -23,7 +25,7 @@ test("portfolio routes render with responsive Next image markup", async () => {
     for (const tag of images) {
       const hasDimensions = /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag);
       assert.ok(hasDimensions || /\bdata-nimg="fill"/.test(tag), `${route} image should reserve layout space`);
-      assert.match(tag, /\bloading="(?:lazy|eager)"/, `${route} image should declare loading behavior`);
+      assert.match(tag, /\bloading="(?:lazy|eager)"|\bfetchPriority="high"/, `${route} image should declare loading behavior or high fetch priority`);
 
       const source = tag.match(/\bsrc="([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
       if (!optimizedImageUrl && source?.startsWith("/_next/image?")) {

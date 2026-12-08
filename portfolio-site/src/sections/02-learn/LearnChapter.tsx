@@ -12,8 +12,8 @@ function AchievementCard({ page, index }: { page: AchievementLearnPage; index: n
     <LearnLink className="learn-achievement" href={`/learn/${page.slug}`}>
       <div className="learn-achievement-image">
         <Image
-          src={project.cover.thumbnail ?? project.cover.src}
-          alt={project.cover.alt}
+          src={page.previewImage}
+          alt={page.previewImageAlt}
           fill
           sizes="(max-width: 42rem) 100vw, (max-width: 68rem) 100vw, 55vw"
           loading="lazy"
@@ -21,8 +21,8 @@ function AchievementCard({ page, index }: { page: AchievementLearnPage; index: n
         <span>{String(index + 1).padStart(2, "0")}</span>
       </div>
       <div className="learn-achievement-copy">
-        <p className="learn-eyebrow">{page.client}<span>{page.award}</span></p>
-        <h3>{project.title}</h3>
+        <div className="learn-achievement-top"><span>{page.cardTitle} · {page.year}</span><strong>{page.award}</strong></div>
+        <h3>{page.client}</h3>
         <p>{page.cardDescription}</p>
         <span className="learn-arrow" aria-hidden="true">↗</span>
       </div>
@@ -32,15 +32,14 @@ function AchievementCard({ page, index }: { page: AchievementLearnPage; index: n
 
 function CreativeCard({ page, index }: { page: CreativeLearnPage; index: number }) {
   const media = page.gallery[0];
-  const videoThumb = page.videos?.[0] ? "/02-learn/dmsp-video-thumb.jpg" : undefined;
-  const preview = media?.src ?? videoThumb;
+  const preview = page.previewImage ?? media?.src;
   return (
     <LearnLink className="learn-creative" href={`/learn/${page.slug}`}>
       <div className="learn-creative-image">
         {preview ? (
           <Image
             src={preview}
-            alt={media?.alt ?? `${page.title} work preview`}
+            alt={page.previewImageAlt ?? media?.alt ?? `${page.title} work preview`}
             fill
             sizes="(max-width: 42rem) 100vw, 50vw"
             loading="lazy"
@@ -70,18 +69,6 @@ export default function LearnChapter() {
     <section className="learn-chapter frame" id="learn" aria-labelledby="learn-title">
       <div className="section-meta"><span>02 / EDUCATION &amp; GROWTH</span><span>Portfolio</span></div>
       <header className="learn-heading"><div><p className="learn-kicker">Study · Projects · Practice</p><h2 id="learn-title">Learn<span>.</span></h2></div><p>Learning beyond the classroom.</p></header>
-
-      <div className="learn-education" aria-label="Education" data-reveal>
-        <Image
-          src="/02-learn/rmit-university-logo.svg"
-          alt="RMIT University"
-          {...getImageDimensions("/02-learn/rmit-university-logo.svg")}
-          sizes="6.5rem"
-          loading="lazy"
-        />
-        <div><strong>RMIT University</strong><span>Digital Marketing</span></div>
-        <span className="learn-education-years">2022–2026</span>
-      </div>
 
       <section className="learn-subsection" aria-labelledby="learn-awards-title" data-reveal>
         <div className="learn-subheading"><p className="learn-kicker">Selected outcomes</p><h3 id="learn-awards-title">Projects &amp; recognition</h3></div>

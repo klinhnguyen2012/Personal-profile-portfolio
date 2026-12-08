@@ -1,6 +1,6 @@
 import PortfolioSection from "../../components/PortfolioSection";
-import { innovateFutureProject, innovateProjects } from "./project-content";
+import { innovateCompetitions, innovateFutureProject, innovateShowcaseProjects } from "./project-content";
 
 export default function InnovateChapter() {
-  return <PortfolioSection id="innovate" projects={innovateProjects} futureProject={innovateFutureProject} />;
+  return <PortfolioSection id="innovate" projects={innovateShowcaseProjects} competitions={innovateCompetitions} futureProject={innovateFutureProject} />;
 }

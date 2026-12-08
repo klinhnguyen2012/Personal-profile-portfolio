@@ -23,6 +23,7 @@ export default function Toolbox() {
             <div className="toolbox-category-heading">
               <span>{group.number}</span>
               <h4>{group.title}</h4>
+              <span className="toolbox-category-count">{String(group.tools.length).padStart(2, "0")} tools</span>
             </div>
             <ul className="toolbox-grid">
               {group.tools.map((tool) => {

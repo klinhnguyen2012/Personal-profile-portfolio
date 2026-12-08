@@ -12,7 +12,7 @@ export function LearnLink({ onClick, ...props }: LearnLinkProps) {
 }
 
 export function LearnBackLink() {
-  return <Link className="learn-detail-back" href="/#learn" scroll={false} onClick={() => sessionStorage.setItem(`${positionKey}-restore`, "1")}>← Back to Learn</Link>;
+  return <Link className="learn-detail-back" href="/?chapter=learn#chapter-index">← Back to Learn cards</Link>;
 }
 
 export function LearnScrollRestorer() {

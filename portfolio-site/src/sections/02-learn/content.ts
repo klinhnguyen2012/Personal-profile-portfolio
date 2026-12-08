@@ -4,9 +4,13 @@ export type AchievementLearnPage = {
   kind: "achievement";
   slug: string;
   projectSlug: string;
+  cardTitle: string;
+  year: string;
   client: string;
   award: string;
   cardDescription: string;
+  previewImage: string;
+  previewImageAlt: string;
   nextSlug: string;
 };
 
@@ -18,6 +22,8 @@ export type CreativeLearnPage = {
   logo: string;
   intro: string;
   gallery: ProjectMedia[];
+  previewImage?: string;
+  previewImageAlt?: string;
   placeholder?: string;
   videos?: { id: string; title: string; caption: string }[];
   links?: { label: string; href: string }[];
@@ -25,25 +31,52 @@ export type CreativeLearnPage = {
   nextSlug: string;
 };
 
-export type LearnPage = AchievementLearnPage | CreativeLearnPage;
+export type EducationLearnPage = {
+  kind: "education";
+  slug: string;
+  title: string;
+  discipline: string;
+  logo: string;
+  intro: string;
+  nextSlug: string;
+};
+
+export type LearnPage = AchievementLearnPage | CreativeLearnPage | EducationLearnPage;
 
 export const learnPages: LearnPage[] = [
+  {
+    kind: "education",
+    slug: "rmit-university",
+    title: "RMIT University",
+    discipline: "Bachelor of Digital Marketing · Oct 2022–May 2026",
+    logo: "/02-learn/rmit-university-logo.svg",
+    intro: "Bachelor of Digital Marketing at RMIT University Vietnam, October 2022 to May 2026.",
+    nextSlug: "dcc-dragon-capital",
+  },
   {
     kind: "achievement",
     slug: "dcc-dragon-capital",
     projectSlug: "dragon-capital",
+    cardTitle: "Digital Content Creation (Digital Video)",
+    year: "2024",
     client: "DCC · Dragon Capital",
-    award: "Digital Video Winner",
-    cardDescription: "Digital strategy & brand storytelling.",
+    award: "Winner",
+    cardDescription: "Audience insight, campaign idea and video storyboard.",
+    previewImage: "/02-learn/dcc-team-presentation.jpg",
+    previewImageAlt: "Student team presenting its Dragon Capital investment campaign concept",
     nextSlug: "dmsp-eucerin",
   },
   {
     kind: "achievement",
     slug: "dmsp-eucerin",
     projectSlug: "eucerin-skin-diary",
+    cardTitle: "Digital Marketing Strategy & Planning",
+    year: "2026",
     client: "DMSP · Eucerin",
-    award: "Second Place",
-    cardDescription: "IMC strategy & AI Skin Diary.",
+    award: "Second Prize",
+    cardDescription: "Created a video component for the Eucerin pitch assignment.",
+    previewImage: "/02-learn/dmsp-team-award.jpg",
+    previewImageAlt: "DMSP student team holding its Second Prize recognition at the client showcase",
     nextSlug: "illustrator",
   },
   {
@@ -96,17 +129,35 @@ export const learnPages: LearnPage[] = [
     title: "Adobe Premiere Pro",
     discipline: "Video Editing",
     logo: "/shared/tool-logos/creative/premiere-pro.webp",
-    intro: "Selected video work from the DMSP Eucerin pitch assignment.",
-    gallery: [],
-    videos: [
-      { id: "GUkFnAS8V04", title: "Eucerin interview video component", caption: "One video component created for the DMSP pitch assignment." },
+    intro: "Selected video and storyboard work, with the campaign storyboard shown as project context.",
+    previewImage: "/02-learn/premiere/video-thumbnail.jpg",
+    previewImageAlt: "Video still from Khanh Linh Nguyen's Adobe Premiere Pro project",
+    gallery: [
+      { src: "/02-learn/premiere/storyboard.png", alt: "Storyboard sheet with scene descriptions, voiceover, shot sizes, and camera movement", caption: "Storyboard and shot plan · Supporting project material." },
     ],
-    note: "The available project notes do not identify which editing software was used for this video.",
+    videos: [
+      { id: "ieUrY0G6Z2M", title: "Adobe Premiere Pro video project", caption: "Selected video work edited in Adobe Premiere Pro." },
+    ],
     nextSlug: "dcc-dragon-capital",
   },
 ];
 
 export const learnRouteSlugs = learnPages.map((page) => page.slug);
+
+export const learningCertificates = [
+  { label: "UI Design · Figma", date: "16 Nov 2025", href: "https://colorme.vn/digitalcertificate/152449" },
+  { label: "Adobe Premiere", date: "19 Oct 2025", href: "https://colorme.vn/digitalcertificate/151423" },
+  { label: "Adobe Photoshop", date: "27 Jul 2025", href: "https://colorme.vn/digitalcertificate/147623" },
+  { label: "Adobe Illustrator", date: "24 Aug 2025", href: "https://colorme.vn/digitalcertificate/149255" },
+];
+
+export const additionalTraining = [
+  { name: "Applied AI Talent Program · VinUniversity", detail: "LLM APIs, agents, tool calling, RAG, prompt engineering, evaluation, and AI application exercises · 2026" },
+  { name: "Career Essentials in Generative AI · Microsoft & LinkedIn", detail: "Generative AI foundations." },
+  { name: "Introduction to Generative AI · Microsoft", detail: "Generative AI foundations." },
+  { name: "Introduction to Generative AI and Agents · Microsoft", detail: "Generative AI and agent fundamentals." },
+  { name: "Google Cloud Skills Boost · Beginner", detail: "Introductory course." },
+];
 
 export function getLearnPage(slug: string) {
   return learnPages.find((page) => page.slug === slug);

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { FutureProject, PortfolioProject, PortfolioSection as SectionId } from "../lib/projects";
+import type { CompetitionRecognition, FutureProject, PortfolioProject, PortfolioSection as SectionId } from "../lib/projects";
 
 const titles: Record<SectionId, { number: string; name: string; intro: string }> = {
   learn: { number: "02", name: "Learn", intro: "Coursework and academic projects that shaped my approach." },
@@ -51,15 +51,38 @@ function FutureCard({ project }: { project: FutureProject }) {
   );
 }
 
+function CompetitionList({ items }: { items: CompetitionRecognition[] }) {
+  if (!items.length) return null;
+  return (
+    <section className="competition-section" aria-labelledby="competition-title">
+      <div className="competition-heading">
+        <div><p className="project-overline">Recognition</p><h3 id="competition-title">Competitions</h3></div>
+        <p>Competition results, with the project they recognized.</p>
+      </div>
+      <div className="competition-list">
+        {items.map((item) => (
+          <Link className="competition-row" href={`/projects/${item.projectSlug}`} key={`${item.title}-${item.projectSlug}`}>
+            <span className="competition-year">{item.year}</span>
+            <span className="competition-copy"><strong>{item.title}</strong><span>Project: {item.product}</span></span>
+            <span className="competition-result">{item.outcome}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function PortfolioSection({
   id,
   projects,
   futureProject,
+  competitions = [],
   children,
 }: {
   id: SectionId;
   projects: PortfolioProject[];
   futureProject: FutureProject;
+  competitions?: CompetitionRecognition[];
   children?: ReactNode;
 }) {
   const section = titles[id];
@@ -74,6 +97,7 @@ export default function PortfolioSection({
         {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
         <FutureCard project={futureProject} />
       </div>
+      <CompetitionList items={competitions} />
       {children}
     </section>
   );

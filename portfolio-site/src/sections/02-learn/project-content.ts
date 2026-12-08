@@ -31,8 +31,9 @@ export const learnProjects: PortfolioProject[] = [
     title: "A skincare checklist for the years before 30.",
     summary: "A pitch assignment exploring a skincare checklist for women approaching age 30.",
     role: "Storyboard and one video component for the pitch assignment.",
+    outcome: "RMIT client project",
     challenge: "Explore a useful skincare checklist for women approaching age 30 in the Eucerin client context.",
-    contribution: "Created one video component for the pitching assignment. The video is not the full pitch.",
+    contribution: "Researched consumer needs, designed the Eucerin Skin Diary concept and Figma web prototype, and created one video component for the pitching assignment. The team received Second Prize in the RMIT client project. The video is one component, not the full pitch.",
     cover: { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin campaign storyboard showing a woman preparing a skincare checklist and exploring a product", caption: "Skincare checklist storyboard." },
     gallery: [
       { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin campaign storyboard showing a woman preparing a skincare checklist and exploring a product", caption: "Skincare checklist storyboard." },

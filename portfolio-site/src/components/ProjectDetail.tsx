@@ -22,7 +22,7 @@ export default function ProjectDetail({
   return (
     <main className={`project-detail-page${project && !project.gallery?.length && !project.video ? " project-detail-page--text-only" : ""}`}>
       <div className="project-detail-frame">
-        <Link className="project-detail-back" href={`/#${item.section}`}>← Back to {sectionNames[item.section]}</Link>
+        <Link className="project-detail-back" href={`/?chapter=${item.section}#chapter-index`}>← Back to {sectionNames[item.section]} cards</Link>
         <div className="project-detail-meta">
           <span>{project?.category ?? "Project page · In progress"}</span>
           <span>{sectionNames[item.section]}</span>
@@ -41,6 +41,13 @@ export default function ProjectDetail({
                 {project.challenge && <section><h2>Challenge</h2><p>{project.challenge}</p></section>}
                 {project.contribution && <section><h2>My contribution</h2><p>{project.contribution}</p></section>}
               </div>
+            )}
+
+            {project.recognitions && project.recognitions.length > 0 && (
+              <section className="project-detail-recognitions" aria-labelledby="project-recognitions-title">
+                <h2 id="project-recognitions-title">Competitions &amp; recognition</h2>
+                <ul>{project.recognitions.map((recognition) => <li key={recognition}>{recognition}</li>)}</ul>
+              </section>
             )}
 
             {project.gallery && project.gallery.length > 0 && (

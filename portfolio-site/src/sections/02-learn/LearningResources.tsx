@@ -1,11 +1,7 @@
 import Link from "next/link";
+import { additionalTraining, learningCertificates } from "./content";
 
-const certificates = [
-  { label: "UI Design · Figma", date: "16 Nov 2025", href: "https://colorme.vn/digitalcertificate/152449" },
-  { label: "Adobe Premiere", date: "19 Oct 2025", href: "https://colorme.vn/digitalcertificate/151423" },
-  { label: "Adobe Photoshop", date: "27 Jul 2025", href: "https://colorme.vn/digitalcertificate/147623" },
-  { label: "Adobe Illustrator", date: "24 Aug 2025", href: "https://colorme.vn/digitalcertificate/149255" },
-];
+export { learningCertificates } from "./content";
 
 export default function LearningResources() {
   return (
@@ -19,10 +15,14 @@ export default function LearningResources() {
         <Link className="learning-resource-link" href="/projects/eucerin-skin-diary">Video work · Eucerin Skin Diary <span aria-hidden="true">↗</span></Link>
       </div>
       <ul className="certificate-list">
-        {certificates.map((certificate) => (
+        {learningCertificates.map((certificate) => (
           <li key={certificate.href}><a href={certificate.href} target="_blank" rel="noreferrer"><span className="certificate-name">{certificate.label}</span><span className="certificate-date">{certificate.date}</span><span className="certificate-arrow" aria-hidden="true">↗</span></a></li>
         ))}
       </ul>
+      <div className="training-list" aria-labelledby="ai-training-title">
+        <h4 id="ai-training-title">AI training &amp; certifications</h4>
+        <ul>{additionalTraining.map((training) => <li key={training.name}><strong>{training.name}</strong><span>{training.detail}</span></li>)}</ul>
+      </div>
     </section>
   );
 }
