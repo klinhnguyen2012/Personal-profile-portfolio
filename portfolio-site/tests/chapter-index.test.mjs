@@ -44,6 +44,13 @@ test("LINH chapter index renders all chapters and existing destinations", async 
   assert.match(html, /Project: Eucerin · 2026/, "DMSP card should state the client and verified year");
   assert.match(html, /Social Business Creation 2024 · 9th Edition · Montréal/, "Learn should include the verified Social Business Creation recognition");
   assert.match(html, /RMIT University Vietnam/ , "education summary should remain accessible without its own Learn card");
+  assert.match(html, /data-innovate-groups/, "Innovate projects and competitions should share one balanced layout container");
+  assert.match(html, /data-innovate-projects[\s\S]*?Projects/, "Innovate projects should have their own group heading");
+  assert.match(html, /Competitions &amp; Awards/, "competition outcomes should have a distinct group heading beside projects");
+  const vaicAwardRow = html.match(/<a[^>]*class="[^"]*competitionRow"[^>]*>[\s\S]*?<strong>Vietnam AI Challenge 2026 \(VAIC\)<\/strong>[\s\S]*?<\/a>/)?.[0];
+  assert.ok(vaicAwardRow, "VAIC should render as one competition row");
+  assert.match(vaicAwardRow, /Project: <!-- -->ScamGraph Expert Agent/, "VAIC row should name its project");
+  assert.match(vaicAwardRow, /Top 10 \(Finalist\)/, "VAIC row should show its outcome badge");
   const aboutResponse = await fetch(new URL("/about", baseUrl));
   assert.equal(aboutResponse.status, 200, "About detail page should respond successfully");
   const aboutHtml = await aboutResponse.text();

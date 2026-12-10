@@ -417,17 +417,47 @@
 .competitionDetails strong { overflow: hidden; font: 600 .82rem/1.35 var(--font-sans); text-overflow: ellipsis; }
 .competitionDetails small { color: var(--index-muted); font-size: .68rem; }
 .competitionOutcome { padding: .4rem .6rem; border: 1px solid rgb(240 75 53 / 78%); color: var(--primitive-vermilion-bright, #f04b35); font: 700 .62rem var(--font-mono); white-space: nowrap; }
+.innovateGroups { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); align-items: start; gap: clamp(1.2rem, 2.3vw, 2rem); }
+.innovateProjectGroup { min-width: 0; }
+.innovateGroups .collectionGroupHeading { margin: 0 0 .75rem; }
+.innovateGroups .competitionList { min-width: 0; margin: 0; padding: 0 0 0 clamp(1.2rem, 2.3vw, 2rem); border-top: 0; border-left: 1px solid rgb(245 241 232 / 25%); }
+.innovateGroups .competitionList > header h3 { font-size: clamp(1.45rem, 2.35vw, 2rem); }
+.innovateProjectCards { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+.innovateProjectCards .card { display: grid; min-height: 7.2rem; grid-template-columns: minmax(6rem, .45fr) minmax(0, .55fr); border-radius: .75rem; transform: none; }
+.innovateProjectCards .cardImage { height: 100%; min-height: 7.2rem; aspect-ratio: auto; }
+.innovateProjectCards .cardCopy { min-height: 0; justify-content: center; padding: .7rem 2.2rem .7rem .85rem; }
+.innovateProjectCards .cardTitle { margin-top: .35rem; font-size: clamp(.92rem, 1.1vw, 1.12rem); }
+.innovateProjectCards .cardDescription { font-size: .65rem; }
+.innovateProjectCards .cardArrow { right: .65rem; bottom: .6rem; }
+.innovateGroups .competitionRows { border-top: 1px solid rgb(245 241 232 / 20%); }
+.innovateGroups .competitionRow { grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: .65rem; min-height: 4.25rem; }
+.innovateGroups .competitionDetails strong { font-size: .76rem; }
+.innovateGroups .competitionDetails small { font-size: .64rem; }
+.innovateGroups .competitionOutcome { padding: .38rem .52rem; font-size: .56rem; }
 
 @media (max-width: 64rem) {
   .approvedWorkspace { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .approvedStoryPanel { padding: 0.85rem 0 0; border: 0; border-top: 1px solid rgb(245 241 232 / 25%); }
   .approvedStoryList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .approvedFeature { min-height: clamp(18rem, 42vw, 26rem); }
+  .innovateGroups { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .innovateProjectCards { grid-template-columns: minmax(0, 1fr); }
+  .innovateGroups .competitionList { padding: 1.2rem 0 0; border-top: 1px solid rgb(245 241 232 / 25%); border-left: 0; }
+  .innovateGroups .competitionRow { min-height: 3.9rem; }
 }
 
 @media (max-width: 42rem) {
   .competitionRow { grid-template-columns: 2.6rem minmax(0, 1fr); gap: .55rem; }
   .competitionOutcome { grid-column: 2; justify-self: start; }
+  .innovateGroups { gap: 1.2rem; }
+  .innovateGroups .competitionRow { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem; padding-inline: .1rem; }
+  .innovateGroups .competitionRow:hover, .innovateGroups .competitionRow:focus-visible { padding-inline: .4rem; }
+  .innovateGroups .competitionOutcome { grid-column: 2; justify-self: start; }
+  .innovateProjectCards .card { grid-template-columns: minmax(6rem, .72fr) minmax(0, 1.28fr); min-height: 7rem; }
+  .innovateProjectCards .cardImage { min-height: 7rem; }
+  .innovateProjectCards .cardCopy { padding: .65rem 2rem .65rem .75rem; }
+  .innovateProjectCards .cardTitle { font-size: .95rem; }
+  .innovateProjectCards .cardDescription { font-size: .6rem; }
   .index { padding: 6.8rem 1rem 4.5rem; }
   .intro { margin-bottom: 0; }
   .kicker { max-width: 19rem; font-size: 0.5rem; line-height: 1.5; }

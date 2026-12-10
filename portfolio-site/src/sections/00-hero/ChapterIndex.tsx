@@ -146,6 +146,24 @@ export default function ChapterIndex() {
     </aside>
   ) : null;
 
+  const renderCompetitions = (chapter: ChapterIndexEntry) => chapter.competitions?.length ? (
+    <section className={styles.competitionList} aria-labelledby={`competitions-${chapter.id}`}>
+      <header className={styles.collectionGroupHeading}>
+        <h3 id={`competitions-${chapter.id}`}>Competitions &amp; Awards</h3>
+        <span>{String(chapter.competitions.length).padStart(2, "0")} results</span>
+      </header>
+      <div className={styles.competitionRows}>
+        {chapter.competitions.map((competition) => (
+          <a href={competition.href} key={`${competition.title}-${competition.product}`} className={styles.competitionRow}>
+            <span className={styles.competitionYear}>{competition.year}</span>
+            <span className={styles.competitionDetails}><strong>{competition.title}</strong><small>Project: {competition.product}</small></span>
+            <span className={styles.competitionOutcome}>{competition.outcome}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ) : null;
+
   return (
     <section
       className={styles.index}
@@ -296,28 +314,27 @@ export default function ChapterIndex() {
                   ))}
                 </nav>
               </div>
+            ) : chapter.id === "innovate" ? (
+              <div className={styles.innovateGroups} data-innovate-groups>
+                <section className={styles.innovateProjectGroup} data-innovate-projects aria-labelledby="innovate-projects-title">
+                  <header className={styles.collectionGroupHeading}>
+                    <h3 id="innovate-projects-title">Projects</h3>
+                    <span>{String(chapter.cards.length).padStart(2, "0")} projects</span>
+                  </header>
+                  <div className={`${styles.cards} ${styles.innovateProjectCards}`}>
+                    {chapter.cards.map((card, index) => renderCard(chapter, card, index))}
+                  </div>
+                </section>
+                {renderCompetitions(chapter)}
+              </div>
             ) : (
               <>
-                {chapter.id === "innovate" ? <div className={styles.collectionGroupHeading}><h3>Projects</h3><span>{String(chapter.cards.length).padStart(2, "0")} projects</span></div> : null}
-              <div className={styles.cards}>
-                {chapter.cards.map((card, index) => renderCard(chapter, card, index))}
-              </div>
+                <div className={styles.cards}>
+                  {chapter.cards.map((card, index) => renderCard(chapter, card, index))}
+                </div>
               </>
             )}
-            {chapter.competitions?.length ? (
-              <section className={styles.competitionList} aria-labelledby={`competitions-${chapter.id}`}>
-                <header><div><p>Recognition</p><h3 id={`competitions-${chapter.id}`}>Competitions</h3></div><span>{String(chapter.competitions.length).padStart(2, "0")} results</span></header>
-                <div className={styles.competitionRows}>
-                  {chapter.competitions.map((competition) => (
-                    <a href={competition.href} key={`${competition.title}-${competition.product}`} className={styles.competitionRow}>
-                      <span className={styles.competitionYear}>{competition.year}</span>
-                      <span className={styles.competitionDetails}><strong>{competition.title}</strong><small>Project: {competition.product}</small></span>
-                      <span className={styles.competitionOutcome}>{competition.outcome}</span>
-                    </a>
-                  ))}
-                </div>
-              </section>
-            ) : null}
+            {chapter.id !== "innovate" ? renderCompetitions(chapter) : null}
             {renderRecognition(chapter)}
             {renderResources(chapter)}
             <div className={styles.collectionFooter}>
