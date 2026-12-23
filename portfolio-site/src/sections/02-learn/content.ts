@@ -24,6 +24,8 @@ export type CreativeLearnPage = {
   gallery: ProjectMedia[];
   previewImage?: string;
   previewImageAlt?: string;
+  certificatePreviewImage?: string;
+  certificatePreviewImageAlt?: string;
   placeholder?: string;
   videos?: { id: string; title: string; caption: string }[];
   links?: { label: string; href: string }[];
@@ -86,6 +88,8 @@ export const learnPages: LearnPage[] = [
     discipline: "Graphic Design",
     logo: "/shared/tool-logos/creative/illustrator.webp",
     intro: "Selected visual coursework, from information design to illustration and character studies.",
+    certificatePreviewImage: "/02-learn/certificates/illustrator-certificate.jpg",
+    certificatePreviewImageAlt: "ColorME certificate confirming Khanh Linh Nguyen completed the Adobe Illustrator course with a Very Good rating.",
     gallery: [
       { src: "/02-learn/coursework/quidditch-infographic-optimized.jpg", alt: "Quidditch infographic explaining rules and gameplay", caption: "Quidditch infographic · Information design." },
       { src: "/02-learn/coursework/music-illustration-optimized.jpg", alt: "Music-themed illustration exercise", caption: "Music illustration." },
@@ -101,6 +105,8 @@ export const learnPages: LearnPage[] = [
     discipline: "Image Editing",
     logo: "/shared/tool-logos/creative/photoshop.webp",
     intro: "A selected campaign poster exercise from visual design coursework.",
+    certificatePreviewImage: "/02-learn/certificates/photoshop-certificate.jpg",
+    certificatePreviewImageAlt: "ColorME certificate confirming Khanh Linh Nguyen completed the Adobe Photoshop course with a Very Good rating.",
     gallery: [
       { src: "/02-learn/coursework/poster-exercise.png", alt: "Fanta orange campaign poster with floating cans, orange slices, and the line Give in to the crave", caption: "Fanta campaign poster exercise." },
     ],
@@ -113,6 +119,8 @@ export const learnPages: LearnPage[] = [
     discipline: "UI/UX Design",
     logo: "/shared/tool-logos/creative/figma-96.png",
     intro: "Prototype work connected to the Eucerin Skin Diary concept and AhaFood.ai project.",
+    certificatePreviewImage: "/02-learn/certificates/figma-certificate.jpg",
+    certificatePreviewImageAlt: "ColorME certificate confirming Khanh Linh Nguyen completed the UI Design with Figma course.",
     gallery: [
       { src: "/02-learn/eucerin-figma-overview.png", alt: "Overview of Eucerin Skin Diary Figma prototype screens", caption: "Eucerin Skin Diary · Figma prototype screen overview." },
       { src: "/02-learn/dmsp-eucerin-storyboard.png", alt: "Eucerin Skin Diary campaign storyboard used as project context; this is not a Figma screen capture", caption: "Eucerin campaign storyboard · Context image, not a prototype screen." },
@@ -130,6 +138,8 @@ export const learnPages: LearnPage[] = [
     discipline: "Video Editing",
     logo: "/shared/tool-logos/creative/premiere-pro.webp",
     intro: "Selected video and storyboard work, with the campaign storyboard shown as project context.",
+    certificatePreviewImage: "/02-learn/certificates/premiere-certificate.jpg",
+    certificatePreviewImageAlt: "ColorME certificate confirming Khanh Linh Nguyen completed the Adobe Premiere course.",
     previewImage: "/02-learn/premiere/video-thumbnail.jpg",
     previewImageAlt: "Video still from Khanh Linh Nguyen's Adobe Premiere Pro project",
     gallery: [

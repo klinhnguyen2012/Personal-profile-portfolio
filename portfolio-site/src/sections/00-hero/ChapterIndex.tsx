@@ -18,40 +18,43 @@ function ArrowMark({ direction = "up-right", className }: { direction?: "up-righ
 
 export default function ChapterIndex() {
   const [activeId, setActiveId] = useState<ChapterIndexEntry["id"]>(defaultChapter.id);
+  const [selectedId, setSelectedId] = useState<ChapterIndexEntry["id"] | null>(null);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [previewedCardIndex, setPreviewedCardIndex] = useState<number | null>(null);
   const [openId, setOpenId] = useState<ChapterIndexEntry["id"] | null>(null);
   const [learnCardIndex, setLearnCardIndex] = useState(0);
   const triggerRefs = useRef(new Map<ChapterIndexEntry["id"], HTMLButtonElement>());
   const backRef = useRef<HTMLButtonElement>(null);
   const indexRef = useRef<HTMLElement>(null);
   const previousOpenId = useRef<ChapterIndexEntry["id"] | null>(null);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrollToIndexAfterOpen = useRef(false);
   const activeChapter = chapterIndexEntries.find((chapter) => chapter.id === activeId) ?? defaultChapter;
   const activeCard = activeChapter.cards[activeCardIndex] ?? activeChapter.cards[0];
+  const isCertificatePreview = activeCard?.imageFit === "contain";
   const openChapter = chapterIndexEntries.find((chapter) => chapter.id === openId);
   const learnChapter = chapterIndexEntries.find((chapter) => chapter.id === "learn")!;
   const featuredLearnCard = learnChapter.cards[learnCardIndex] ?? learnChapter.cards[0];
 
   const openCollection = useCallback((chapter: ChapterIndexEntry) => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
     setActiveId(chapter.id);
+    setSelectedId(chapter.letter ? chapter.id : null);
+    setPreviewedCardIndex(null);
     setOpenId(chapter.id);
   }, []);
 
-  const selectPreview = (chapter: ChapterIndexEntry) => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    setActiveId(chapter.id);
+  const selectChapter = (chapter: ChapterIndexEntry) => {
     setActiveCardIndex(0);
+    openCollection(chapter);
   };
 
   const selectCardPreview = (index: number) => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
     setActiveCardIndex(index);
+    setPreviewedCardIndex(index);
   };
 
   useEffect(() => {
-    const requestedId = new URLSearchParams(window.location.search).get("chapter");
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get("chapter");
     const requestedChapter = chapterIndexEntries.find((chapter) => chapter.id === requestedId);
     if (requestedChapter) {
       scrollToIndexAfterOpen.current = true;
@@ -96,17 +99,6 @@ export default function ChapterIndex() {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [openId]);
-
-  const resetPreviewOnPointerLeave = () => {
-    if (resetTimer.current) clearTimeout(resetTimer.current);
-    resetTimer.current = setTimeout(() => {
-      const focusInsideIndex = indexRef.current?.contains(document.activeElement);
-      if (!openId && !focusInsideIndex) {
-        setActiveId(defaultChapter.id);
-        setActiveCardIndex(0);
-      }
-    }, 240);
-  };
 
   const renderCard = (chapter: ChapterIndexEntry, card: ChapterIndexEntry["cards"][number], index: number, compact = false) => {
     const isExternal = card.href.startsWith("http");
@@ -172,42 +164,27 @@ export default function ChapterIndex() {
       aria-label="LINH chapter index"
       data-chapter-index
       data-active-chapter={activeId}
-      onPointerLeave={resetPreviewOnPointerLeave}
     >
       <div className={styles.texture} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.defaultView} hidden={Boolean(openChapter)}>
           <div className={styles.intro}>
-            <p className={styles.kicker}>Interactive chapter index <span>/ 05 chapters</span></p>
-            <button
-              className={`${styles.aboutButton} ${activeId === "about" ? styles.activeAbout : ""}`}
-              type="button"
-              data-chapter-trigger="about"
-              aria-pressed={activeId === "about"}
-              ref={(node) => { if (node) triggerRefs.current.set("about", node); }}
-              onFocus={() => selectPreview(defaultChapter)}
-              onPointerEnter={() => selectPreview(defaultChapter)}
-              onClick={() => selectPreview(defaultChapter)}
-            >
-              About <ArrowMark className={styles.arrowMark} />
-            </button>
+            <p className={styles.kicker}>Interactive chapter index <span>/ 04 chapters</span></p>
           </div>
 
           <div className={styles.approvedLayout}>
             <div className={styles.chapterSelector}>
-              <nav className={styles.approvedLetters} aria-label="Preview a portfolio chapter">
+              <nav className={styles.approvedLetters} aria-label="Choose a portfolio chapter">
                 {chapterIndexEntries.filter((chapter) => chapter.letter).map((chapter) => (
                   <button
-                    className={`${styles.letterButton} ${activeId === chapter.id ? styles.activeLetter : ""}`}
+                    className={`${selectedId === chapter.id ? styles.activeLetter : ""} ${styles.letterButton}`}
                     type="button"
                     key={chapter.id}
                     data-chapter-trigger={chapter.id}
                     aria-label={`${chapter.letter}, ${chapter.name.toLowerCase()}`}
-                    aria-pressed={activeId === chapter.id}
+                    aria-pressed={selectedId === chapter.id}
                     ref={(node) => { if (node) triggerRefs.current.set(chapter.id, node); }}
-                    onFocus={() => selectPreview(chapter)}
-                    onPointerEnter={() => selectPreview(chapter)}
-                    onClick={() => selectPreview(chapter)}
+                    onClick={() => selectChapter(chapter)}
                   >
                     <span className={styles.letter}>{chapter.letter}</span>
                     <span className={styles.letterLabel}>{chapter.name}</span>
@@ -221,21 +198,25 @@ export default function ChapterIndex() {
                   <div><p className={styles.previewNumber}>{activeChapter.number} / {activeChapter.name}</p><h2 id="chapter-preview-title" data-chapter-preview-title aria-live="polite">{activeChapter.previewTitle}</h2></div>
                   <p>{activeChapter.description}</p>
                 </header>
-                <article className={styles.approvedFeature} data-chapter-preview-cards={activeChapter.id}>
-                  {activeCard?.image ? <Image key={`${activeChapter.id}-${activeCardIndex}-${activeCard.image}`} src={activeCard.image} alt={activeCard.imageAlt ?? ""} fill sizes="(max-width: 56rem) 100vw, 52vw" loading={activeId === "about" && activeCardIndex === 0 ? "eager" : "lazy"} /> : <div className={styles.approvedFeatureArtwork} aria-hidden="true">{activeCard?.title}</div>}
-                  <div className={styles.approvedFeatureTop}><span>{activeId === "about" ? "PROFILE & TOOLBOX" : `${activeChapter.name} · SELECTED WORK`}</span><span>{String(activeCardIndex + 1).padStart(2, "0")} / {String(activeChapter.cards.length).padStart(2, "0")}</span></div>
-                  <div className={styles.approvedFeatureCopy}>
+                <article className={`${styles.approvedFeature} ${isCertificatePreview ? styles.approvedFeatureCertificate : ""}`} data-chapter-preview-cards={activeChapter.id}>
+                  {activeCard?.image ? <Image className={isCertificatePreview ? styles.approvedCertificatePreview : undefined} key={`${activeChapter.id}-${activeCardIndex}-${activeCard.image}`} src={activeCard.image} alt={activeCard.imageAlt ?? ""} fill sizes="(max-width: 56rem) 100vw, 52vw" loading={activeId === "about" && activeCardIndex === 0 ? "eager" : "lazy"} /> : <div className={styles.approvedFeatureArtwork} aria-hidden="true">{activeCard?.title}</div>}
+                  {!isCertificatePreview && <div className={styles.approvedFeatureTop}><span>{activeId === "about" ? "PROFILE & TOOLBOX" : `${activeChapter.name} · SELECTED WORK`}</span><span>{String(activeCardIndex + 1).padStart(2, "0")} / {String(activeChapter.cards.length).padStart(2, "0")}</span></div>}
+                  {!isCertificatePreview && <div className={styles.approvedFeatureCopy}>
                     <div><p>{activeCard?.label}</p><h3>{activeCard?.title}</h3><span>{activeCard?.description}</span></div>
                     {activeCard && <a href={activeCard.href} aria-label={`Open ${activeCard.title}`}><ArrowMark className={styles.arrowMark} /></a>}
-                  </div>
+                  </div>}
                 </article>
+                {isCertificatePreview && activeCard && <div className={styles.approvedCertificateDetails}>
+                  <div><span>{activeCard.label}</span><strong>{activeCard.title}</strong><p>{activeCard.description}</p></div>
+                  <a href={activeCard.href} aria-label={`Open ${activeCard.title}`}><ArrowMark className={styles.arrowMark} /></a>
+                </div>}
                 <div className={styles.identity}><strong>Khanh Linh Nguyen</strong><span>AI Project Management · Product Development</span><span>Connecting business, people and technology.</span></div>
               </div>
               <aside className={styles.approvedStoryPanel} aria-label={`${activeChapter.name} stories`}>
                 <div className={styles.approvedListHead}><span>{activeId === "about" ? "About overview" : "All chapter projects"}</span><span>{String(activeChapter.cards.length).padStart(2, "0")} {activeChapter.cards.length === 1 ? "story" : "stories"}</span></div>
                 <nav className={styles.approvedStoryList} aria-label={`${activeChapter.name} stories`}>
                   {activeChapter.cards.map((card, index) => (
-                    <a className={card.outcome ? styles.approvedStoryWithOutcome : undefined} key={`${activeChapter.id}-${card.title}`} href={card.href} aria-current={index === activeCardIndex ? "true" : undefined} onPointerEnter={() => selectCardPreview(index)} onFocus={() => selectCardPreview(index)}>
+                    <a className={card.outcome ? styles.approvedStoryWithOutcome : undefined} key={`${activeChapter.id}-${card.title}`} href={card.href} aria-current={previewedCardIndex === index ? "true" : undefined} onPointerEnter={() => selectCardPreview(index)} onFocus={() => selectCardPreview(index)}>
                       <i>{String(index + 1).padStart(2, "0")}</i>
                       <span><strong>{card.title}</strong><small>{card.project ? `Project: ${card.project}` : card.label}</small></span>
                       {card.outcome ? <b>{card.outcome}</b> : null}
@@ -344,7 +325,7 @@ export default function ChapterIndex() {
           </section>
         ))}
       </div>
-      <div className={styles.edgeNote}><span>Hover a letter to preview <ArrowMark direction="down" className={styles.arrowMark} /></span><span>LINH · 05 CHAPTERS</span></div>
+      <div className={styles.edgeNote}><span>Click a letter to open its projects <ArrowMark direction="down" className={styles.arrowMark} /></span><span>LINH · 04 CHAPTERS</span></div>
     </section>
   );
 }

@@ -13,6 +13,7 @@ export type ChapterIndexCard = {
   outcome?: string;
   image?: string;
   imageAlt?: string;
+  imageFit?: "cover" | "contain";
 };
 
 export type ChapterIndexCompetition = {
@@ -70,8 +71,9 @@ const learnCards: ChapterIndexCard[] = learnPages.filter((page) => page.kind !==
     label: page.discipline,
     description: page.intro,
     href: `/learn/${page.slug}`,
-    image: page.previewImage ?? page.gallery[0]?.thumbnail ?? page.gallery[0]?.src ?? page.logo,
-    imageAlt: page.previewImageAlt ?? page.gallery[0]?.alt ?? `${page.title} selected work`,
+    image: page.certificatePreviewImage ?? page.previewImage ?? page.gallery[0]?.thumbnail ?? page.gallery[0]?.src ?? page.logo,
+    imageAlt: page.certificatePreviewImageAlt ?? page.previewImageAlt ?? page.gallery[0]?.alt ?? `${page.title} selected work`,
+    imageFit: page.certificatePreviewImage ? "contain" : "cover",
   };
 });
 
@@ -151,4 +153,4 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
   },
 ];
 
-export const defaultChapter = chapterIndexEntries[0];
+export const defaultChapter = chapterIndexEntries.find((chapter) => chapter.id === "learn") ?? chapterIndexEntries[0];

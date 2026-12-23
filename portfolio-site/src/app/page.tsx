@@ -1,5 +1,6 @@
 import HeroChapter from "../sections/00-hero/HeroChapter";
 import ChapterIndex from "../sections/00-hero/ChapterIndex";
+import ProfileSection from "../sections/01-about/ProfileSection";
 import { portfolioSections } from "../lib/portfolio-sections";
 
 export default function Home() {
@@ -14,7 +15,7 @@ export default function Home() {
         </a>
         <nav className="top-nav" aria-label="Portfolio sections">
           {portfolioSections.map((section) => (
-            <a key={section.id} href={`/?chapter=${section.id}#chapter-index`}>
+            <a key={section.id} href={section.id === "about" ? "/#about" : `/?chapter=${section.id}#chapter-index`}>
               <span className="nav-number">{section.number}</span>
               <span>{section.name}</span>
             </a>
@@ -25,6 +26,7 @@ export default function Home() {
 
       <main id="main-content">
         <HeroChapter />
+        <ProfileSection />
         <ChapterIndex />
       </main>
     </>

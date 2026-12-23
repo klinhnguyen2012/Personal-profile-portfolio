@@ -5,7 +5,7 @@ export const horizonProjects: PortfolioProject[] = [
     slug: "rmit-billiards-club",
     section: "horizon",
     category: "Personal project · RMIT Billiards Club",
-    title: "A club booth built around play.",
+    title: "RMIT Billiards Club",
     summary: "Planned and delivered a club booth experience from concept through production.",
     role: "Event experience · Concept to event delivery",
     challenge: "Create an engaging club booth with a clear concept and visitor activities.",
