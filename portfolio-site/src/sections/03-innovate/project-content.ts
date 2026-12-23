@@ -39,6 +39,8 @@ export const innovateProjects: PortfolioProject[] = [
       { src: "/03-innovate/kopymatch/02-leaderboard.png", alt: "KopyMatch PropFirm leaderboard with product rankings", caption: "PropFirm leaderboard. Rankings and scores are displayed product data." },
       { src: "/03-innovate/kopymatch/03-marketplace.png", alt: "KopyMatch marketplace with signal listings and trust summaries", caption: "Marketplace listings with seller-provided performance information." },
       { src: "/03-innovate/kopymatch/04-listing-detail.png", alt: "KopyMatch listing detail with performance disclosures and a trust summary", caption: "Listing detail with performance disclosures and a trust summary. Seller figures are not independently verified." },
+      { src: "/03-innovate/kopymatch/haui-final-stage.jpg", alt: "KopyMatch team presenting on stage at the HaUI entrepreneurship competition", caption: "KopyMatch on stage at the HaUI Entrepreneurship Competition." },
+      { src: "/03-innovate/kopymatch/haui-finalist-post.jpg", alt: "HaUI Youth Union post announcing KopyMatch among the competition finalists", caption: "HaUI announcement of the KopyMatch finalist team." },
     ],
     links: [{ label: "Visit KopyMatch", href: "https://kopymatch.com" }],
   },
@@ -58,9 +60,10 @@ export const innovateProjects: PortfolioProject[] = [
     category: "VinUni AI20K Program · Prototype",
     title: "PathPlanner AI",
     summary: "A career planning prototype that shows job matching, skill gaps, a learning roadmap, and an AI interview screen.",
+    outcome: "AI20K hackathon · Top 6 finalist · Builder of the Week",
     role: "Product / Business Analysis · VinUni AI20K Program",
     challenge: "Help users connect their profile to job opportunities and understand the skills and preparation needed for a career direction.",
-    contribution: "Structured LLM API, OCR, and tool-calling workflows for four core competencies: CV/JD parsing, skill-gap analysis, AI-generated career roadmaps, and chatbot/interview bot experiences. Developed PRD/SRS/FSD, user flows, and test cases, and designed AI Career Chatbot and Interview features.",
+    contribution: "Built PathPlanner AI as one of two projects during the six-week VinUniversity learning phase of the Applied AI Talent Program (AI20K). The team reached the hackathon's top six and was voted Builder of the Week. I structured LLM API, OCR, and tool-calling workflows for CV/JD parsing, skill-gap analysis, AI-generated career roadmaps, and chatbot/interview experiences, and developed PRD/SRS/FSD, user flows, test cases, and the AI Career Chatbot and Interview designs.",
     cover: { src: "/03-innovate/pathplanner-ai/01-landing.png", alt: "PathPlanner AI public landing page with career learning message", caption: "Landing page · Screenshot supplied by Linh, 4 December 2026." },
     gallery: [
       { src: "/03-innovate/pathplanner-ai/01-landing.png", alt: "PathPlanner AI public landing page with career learning message", caption: "Landing page · Screenshot supplied by Linh." },
@@ -69,6 +72,10 @@ export const innovateProjects: PortfolioProject[] = [
       { src: "/03-innovate/pathplanner-ai/04-roadmap.png", alt: "PathPlanner AI learning roadmap displayed as connected stages and skills", caption: "Learning roadmap · Prototype screen." },
       { src: "/03-innovate/pathplanner-ai/05-interview.png", alt: "PathPlanner AI mock interview interface with an AI interviewer", caption: "Mock interview interface · Prototype screen." },
       { src: "/03-innovate/pathplanner-ai/06-chatbot.png", alt: "PathPlanner AI dashboard with Pattie assistant chat panel open", caption: "Pattie assistant · Chat interface shown in the prototype." },
+    ],
+    links: [
+      { label: "View PathPlanner AI slides", href: "https://canva.link/ab6d9ccnwz43ijo" },
+      { label: "View AI20K hackathon slides", href: "https://canva.link/fggbf77rvans47e" },
     ],
   },
 {
@@ -141,8 +148,8 @@ export const innovateProjects: PortfolioProject[] = [
     ],
     video: { id: "P1YNuw_rgpM", title: "VSIC 2024 video", caption: "Project video shared for VSIC 2024." },
     links: [
-      { label: "View VSIC final-round slides", href: "https://canva.link/ltzipeooc3sup0s" },
-      { label: "View VSIC fundraising slides", href: "https://canva.link/rq77ifrnq7dgcye" },
+      { label: "View EcoRope · VSIC HCM Stage 1 slides", href: "https://canva.link/ltzipeooc3sup0s" },
+      { label: "View EcoRope · VSIC HCM fundraising slides", href: "https://canva.link/rq77ifrnq7dgcye" },
       { label: "View SwinBiz slides", href: "https://canva.link/hiqd3q64igtyamm" },
       { label: "Open video on YouTube", href: "https://www.youtube.com/watch?v=P1YNuw_rgpM" },
     ],

@@ -35,8 +35,6 @@ export type ChapterIndexEntry = {
   description: string;
   image: string;
   imageAlt: string;
-  exploreLabel: string;
-  overviewHref: string;
   cards: ChapterIndexCard[];
   competitions?: ChapterIndexCompetition[];
   resources?: ChapterIndexLink[];
@@ -86,8 +84,6 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     description: "Explore the person and approach behind the work.",
     image: "/01-about/about-cover.jpg",
     imageAlt: "Linh at RMIT University Vietnam",
-    exploreLabel: "Explore About",
-    overviewHref: "/about",
     cards: [
       { title: "Who is Linh?", label: "PROFILE & TOOLBOX", description: "Background, current focus, competencies and the tools I use.", href: "/about", image: "/01-about/about-cover.jpg", imageAlt: "Linh at RMIT University Vietnam" },
     ],
@@ -101,8 +97,6 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     description: "Client course projects, award-winning work and creative practice.",
     image: "/02-learn/eucerin-figma-overview.png",
     imageAlt: "Overview of Eucerin Skin Diary Figma prototype screens",
-    exploreLabel: "Explore Learn",
-    overviewHref: "/?chapter=learn#chapter-index",
     cards: learnCards,
     recognition: "Semi-finalist · Social Business Creation 2024 · 9th Edition · Montréal",
     resources: [
@@ -120,8 +114,6 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     description: "Products, prototypes and innovation challenges, with each project’s status clearly labeled.",
     image: "/03-innovate/lumos-edu/01-landing-desktop.png",
     imageAlt: "Lumos Edu landing interface",
-    exploreLabel: "Explore Innovate",
-    overviewHref: "/?chapter=innovate#chapter-index",
     cards: innovateShowcaseProjects.map(projectCard),
     competitions: innovateCompetitions.map(({ title, product, outcome, year, projectSlug }) => ({ title, product, outcome, year, href: `/projects/${projectSlug}` })),
   },
@@ -134,8 +126,6 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     description: "Selected work built through internships and collaboration.",
     image: "/04-network/merry-content-calendar-750.jpg",
     imageAlt: "June content calendar for The Merry Luxury",
-    exploreLabel: "Explore Network",
-    overviewHref: "/?chapter=network#chapter-index",
     cards: networkProjects.map(projectCard),
   },
   {
@@ -147,8 +137,6 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     description: "Personal projects and experiments.",
     image: "/05-horizon/billiards-club-event-720.jpg",
     imageAlt: "RMIT Billiards Club booth during the event",
-    exploreLabel: "Explore Horizon",
-    overviewHref: "/?chapter=horizon#chapter-index",
     cards: horizonProjects.map(projectCard),
   },
 ];

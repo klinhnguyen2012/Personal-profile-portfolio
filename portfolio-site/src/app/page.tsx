@@ -9,10 +9,10 @@ export default function Home() {
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Khanh Linh Nguyen, back to top">
+        <div className="wordmark" aria-label="Khanh Linh Nguyen">
           <span className="wordmark-mark" aria-hidden="true">KL</span>
           <span>Khanh Linh Nguyen</span>
-        </a>
+        </div>
         <nav className="top-nav" aria-label="Portfolio sections">
           {portfolioSections.map((section) => (
             <a key={section.id} href={section.id === "about" ? "/#about" : `/?chapter=${section.id}#chapter-index`}>
