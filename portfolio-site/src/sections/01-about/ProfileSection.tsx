@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import Toolbox from "./Toolbox";
 import { profileContent } from "./profile-content";
@@ -147,7 +148,7 @@ export default function ProfileSection() {
       </div>
 
       <div className="about-continue-row">
-        <a href="/#chapter-index">Continue to LINH index <span aria-hidden="true">↓</span></a>
+        <Link href="/#chapter-index">Continue to LINH index <span aria-hidden="true">↓</span></Link>
       </div>
     </section>
   );

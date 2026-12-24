@@ -13,7 +13,7 @@ const titles: Record<SectionId, { number: string; name: string; intro: string }>
 function ProjectCard({ project, index }: { project: PortfolioProject; index: number }) {
   return (
     <article className="project-card">
-      <Link className="project-card-link" href={`/projects/${project.slug}`} aria-label={`Read case study: ${project.title}`}>
+      <Link className="project-card-link" href={`/projects/${project.slug}`} style={{ viewTransitionName: `project-${project.slug}` }} aria-label={`Read case study: ${project.title}`}>
         <div className="project-card-media">
           {project.cover ? (
             <Image

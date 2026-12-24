@@ -350,6 +350,8 @@
 .aboutButton { min-width: 5.8rem; min-height: 2.2rem; gap: 0.55rem; padding: 0.4rem 0.8rem; font-size: 0.65rem; text-transform: none; }
 .approvedLayout { display: grid; gap: clamp(1.2rem, 2.6vw, 2.4rem); }
 .approvedLetters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: 0.6rem; border-bottom: 1px solid rgb(245 241 232 / 25%); }
+.approvedLetters { position: relative; }
+.approvedLetters::after { position: absolute; bottom: -1px; left: calc(var(--active-letter-index, 0) * 25%); width: 25%; height: 2px; background: var(--primitive-vermilion-bright, #f04b35); content: ""; transition: left 280ms cubic-bezier(.2,.7,.2,1); }
 .approvedLetters .letterButton { align-items: center; gap: 0.45rem; padding: 0.35rem 0.12rem 0.62rem; border-bottom: 2px solid transparent; text-align: center; }
 .approvedLetters .letter { font-size: clamp(5rem, 9.6vw, 9.6rem); line-height: 0.78; }
 .approvedLetters .letterLabel { font-size: 0.5rem; letter-spacing: 0.11em; }
@@ -359,7 +361,7 @@
 .approvedLetters .activeLetter .letter { color: var(--primitive-vermilion-bright, #f04b35); transform: translateY(-0.18rem); }
 .approvedLetters .activeLetter:focus-visible .letter { color: var(--primitive-vermilion-bright, #f04b35); }
 .approvedLetters .activeLetter .letterLabel { color: var(--index-paper); }
-.approvedLetters .activeLetter { border-bottom-color: var(--primitive-vermilion-bright, #f04b35); }
+.approvedLetters .activeLetter { border-bottom-color: transparent; }
 .approvedLetters .letterButton:focus-visible { outline-offset: 2px; }
 .approvedWorkspace { display: grid; min-width: 0; grid-template-columns: minmax(0, 1.08fr) minmax(17rem, 0.92fr); align-items: stretch; gap: clamp(1.15rem, 2.7vw, 2.4rem); }
 .approvedFeatureColumn { min-width: 0; }
@@ -369,10 +371,12 @@
 .approvedFeatureHeading h2 { max-width: 16ch; margin: 0; color: var(--index-paper); font: 400 clamp(2.1rem, 3.7vw, 3.6rem)/0.96 Georgia, "Times New Roman", serif; letter-spacing: -0.055em; }
 .approvedFeatureHeading > p { max-width: 19ch; flex: 0 0 30%; margin: 0 0 0.18rem; color: var(--index-muted); font-size: 0.65rem; line-height: 1.45; }
 .approvedFeature { position: relative; min-height: clamp(15rem, 26vw, 23rem); overflow: hidden; border: 1px solid rgb(245 241 232 / 35%); border-radius: 0.95rem; background: #292522; box-shadow: 0 1.5rem 3.1rem rgb(0 0 0 / 30%); }
+.approvedFeature { animation: chapter-preview-crossfade 280ms ease both; }
+@media (prefers-reduced-motion: reduce) { .approvedFeature { animation: none; } }
 .approvedFeature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
 .approvedFeatureCertificate { min-height: 0; aspect-ratio: 1600 / 1130; background: #fff; }
 .approvedFeatureCertificate > img.approvedCertificatePreview { object-fit: contain; background: #fff; }
-.approvedFeature:hover > img { transform: scale(1.015); }
+.approvedFeature:hover > img { transform: none; }
 .approvedFeature::after { position: absolute; inset: 20% 0 0; background: linear-gradient(180deg, transparent, rgb(16 15 14 / 92%)); content: ""; pointer-events: none; }
 .approvedFeatureCertificate::after { display: none; }
 .approvedFeatureArtwork { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; background: radial-gradient(ellipse at 76% 20%, #52745f, transparent 40%), linear-gradient(135deg, #163328, #15201b 58%, #2a241c); color: rgb(245 241 232 / 18%); font: 400 clamp(3rem, 9vw, 9rem)/0.9 Georgia, serif; text-align: center; }

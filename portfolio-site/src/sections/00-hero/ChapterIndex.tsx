@@ -41,7 +41,7 @@ export default function ChapterIndex() {
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get("chapter");
     const requestedChapter = chapterIndexEntries.find((chapter) => chapter.id === requestedId);
-    if (requestedChapter) selectChapter(requestedChapter);
+    const initialSelection = requestedChapter ? window.setTimeout(() => selectChapter(requestedChapter), 0) : undefined;
 
     const handleChapterSelection = (event: Event) => {
       const requested = (event as CustomEvent<{ id?: string }>).detail?.id;
@@ -49,7 +49,7 @@ export default function ChapterIndex() {
       if (chapter) selectChapter(chapter);
     };
     window.addEventListener("linh:select-chapter", handleChapterSelection);
-    return () => window.removeEventListener("linh:select-chapter", handleChapterSelection);
+    return () => { if (initialSelection !== undefined) window.clearTimeout(initialSelection); window.removeEventListener("linh:select-chapter", handleChapterSelection); };
   }, [selectChapter]);
 
   return (
@@ -69,7 +69,7 @@ export default function ChapterIndex() {
 
           <div className={styles.approvedLayout}>
             <div className={styles.chapterSelector}>
-              <nav className={styles.approvedLetters} aria-label="Choose a portfolio chapter">
+              <nav className={styles.approvedLetters} style={{ "--active-letter-index": Math.max(0, chapterIndexEntries.filter((item) => item.letter).findIndex((item) => item.id === selectedId)) } as React.CSSProperties} aria-label="Choose a portfolio chapter">
                 {chapterIndexEntries.filter((chapter) => chapter.letter).map((chapter) => (
                   <button
                     className={`${selectedId === chapter.id ? styles.activeLetter : ""} ${styles.letterButton}`}
@@ -92,7 +92,7 @@ export default function ChapterIndex() {
                   <div><p className={styles.previewNumber}>{activeChapter.number} / {activeChapter.name}</p><h2 id="chapter-preview-title" data-chapter-preview-title aria-live="polite">{activeChapter.previewTitle}</h2></div>
                   <p>{activeChapter.description}</p>
                 </header>
-                <article className={`${styles.approvedFeature} ${isCertificatePreview ? styles.approvedFeatureCertificate : ""}`} data-chapter-preview-cards={activeChapter.id}>
+                <article key={`${activeChapter.id}-${activeCardIndex}`} className={`${styles.approvedFeature} ${isCertificatePreview ? styles.approvedFeatureCertificate : ""}`} data-chapter-preview-cards={activeChapter.id}>
                   {activeCard?.image ? <Image className={isCertificatePreview ? styles.approvedCertificatePreview : undefined} key={`${activeChapter.id}-${activeCardIndex}-${activeCard.image}`} src={activeCard.image} alt={activeCard.imageAlt ?? ""} fill sizes="(max-width: 56rem) 100vw, 52vw" loading={activeId === "about" && activeCardIndex === 0 ? "eager" : "lazy"} /> : <div className={styles.approvedFeatureArtwork} aria-hidden="true">{activeCard?.title}</div>}
                   {!isCertificatePreview && <div className={styles.approvedFeatureTop}><span>{activeId === "about" ? "PROFILE & TOOLBOX" : `${activeChapter.name} · SELECTED WORK`}</span><span>{String(activeCardIndex + 1).padStart(2, "0")} / {String(activeChapter.cards.length).padStart(2, "0")}</span></div>}
                   {!isCertificatePreview && <div className={styles.approvedFeatureCopy}>

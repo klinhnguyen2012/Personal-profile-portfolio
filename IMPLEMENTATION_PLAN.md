@@ -269,3 +269,42 @@ S17 dùng audit Yanz và LINH vừa hoàn thành làm căn cứ. Giữ flow **He
 | 18/12/2026 | S19 — nối flow Hero → About → LINH và role card | Linh duyệt role card và nhắc flow Hero/About trên localhost chưa đổi | Homepage nối About giữa Hero và LINH index; mục điều hướng “Who is Linh?” tới section About; index chỉ còn bốn chữ L/I/N/H để tránh lặp About. Current role card lật bằng click/tap/Enter để hiện mô tả vai trò; mọi facts chính vẫn ở trạng thái mặc định. 5173 được chụp desktop/mobile; role flip và reduced-motion đã kiểm tra. Report tại `.local-agents/portfolio-hitl-reviewer/reports/S19-about-role-card/REPORT.md`. Chưa commit/push/deploy. |
 | 18/12/2026 | S19 visual refinement — About image height | Linh nhận thấy ảnh ngắn hơn nội dung | Ảnh chính About nay stretch theo chiều cao cột profile trên desktop/tablet; mobile giữ khung portrait xếp dọc. Capture desktop/tablet/mobile và đo chiều cao đã cập nhật trong report S19. |
 | 18/12/2026 | S17d mockup + triển khai local | Linh duyệt mockup và yêu cầu code trên 5173 | LINH index tại localhost:5173 đã áp dụng selector click-only, project preview hover/focus, card treatment/outcome badges và mobile spacing tránh fixed header. Browser 200, không lỗi JS; mobile 390px không tràn ngang; reduced-motion transition gần như bằng 0. Ảnh và report: `.local-agents/portfolio-hitl-reviewer/reports/S17d-linh-index/REPORT.md`. Chưa commit/push/deploy. |
+
+### S18 — Motion and case study interactions (24/12/2026)
+
+- **Đã duyệt:** khởi động lại dev; scroll-driven hero, text-mask heading reveal, LINH crossfade, active sliding indicator cho navbar/tabs, project-card hover lift, interactive workflow cho AI projects, shared element card → detail. Linh duyệt sticky image storytelling; project-grid staggered reveal và sticky image được đưa vào phạm vi thực hiện. Không triển khai media query/build ngoài phạm vi.
+- **Kế hoạch fix lint:** (1) thay link nội bộ trong ProfileSection sang Next Link; (2) dời lựa chọn chapter từ query param khỏi cập nhật state đồng bộ trong effect; (3) chạy lint để xác nhận các thay đổi này và ghi nhận lỗi còn lại nếu có.
+- **Hoàn thiện hiệu ứng:** (4) reveal có reduced-motion fallback và stagger; (5) crossfade + active indicator có focus/keyboard semantics; (6) sticky media chỉ desktop, fallback mobile; (7) workflow tương tác dùng nội dung project hiện tại; (8) shared transition có fallback điều hướng bình thường.
+- **Kiểm tra:** lint và build, kiểm tra route home/AI project/detail nếu có thể; kiểm tra server `localhost:5173` sau cập nhật. Báo cáo trong `.local-agents/portfolio-hitl-reviewer/reports/S18-motion/`.
+- **Trạng thái:** Đang triển khai. Dev server đã restart. Một phần reveal, crossfade, hover lift, workflow nền và CSS sticky đã được thêm; còn indicator/shared transition/workflow interaction và xác nhận bố cục sticky.
+
+- **S18 cập nhật 24/12/2026:** Đã hoàn tất các hiệu ứng đã duyệt và phần fix cần thiết. LINH active indicator/crossfade; reveal heading + staggered project grid; hover lift; interactive workflow; sticky media cạnh nội dung desktop và fallback responsive; shared View Transition name theo slug. Bổ sung intrinsic dimensions cho các gallery ảnh còn thiếu khiến build lỗi. Lint/build, HTTP smoke home + Task Radar, `git diff --check` đều đạt. Report: `.local-agents/portfolio-hitl-reviewer/reports/S18-motion/REPORT.md`. Chưa làm screenshot browser review. Local-only; không commit/push/deploy.
+
+### Đề xuất S19 — Chuẩn hóa cấu trúc project detail pages
+
+**Trạng thái:** Đã duyệt hướng kế hoạch; chờ Linh chỉnh phạm vi/nội dung trước khi triển khai code.
+
+**Mục tiêu:** giúp người xem hiểu nhanh sản phẩm, vai trò cá nhân của Linh, đóng góp chính và trạng thái/kết quả của từng project; giữ các trang detail nhất quán và dễ quét.
+
+**Cấu trúc nội dung đề xuất cho mỗi project detail:**
+1. **Project name** — tên dự án/sản phẩm làm tiêu đề chính.
+2. **Product description** — 1–2 câu nêu sản phẩm giải quyết vấn đề gì và dành cho ai.
+3. **Vai trò của Linh** — chức danh/phạm vi phụ trách, kèm bối cảnh cần thiết như team, chương trình hoặc thời gian.
+4. **Key contributions** — 3–5 đóng góp cụ thể, ưu tiên hành động và đầu ra; tách khỏi phần mô tả sản phẩm.
+5. **Project status hoặc achievement** — trạng thái/kết quả có căn cứ, ví dụ prototype, ongoing, completed, finalist hoặc award winner.
+6. **View case study** — CTA trên project card dẫn tới detail page; trong detail page có điều hướng sang dự án kế tiếp hoặc danh sách dự án.
+
+**Bố cục đề xuất:** phần đầu trang gồm tên, product description và status/achievement; phần nội dung làm nổi bật vai trò và key contributions; media đặt cạnh nội dung ở desktop và chuyển về luồng cuộn bình thường trên mobile; cuối trang gồm gallery/video, link sản phẩm và điều hướng tiếp tục.
+
+**Trình tự thực hiện sau khi Linh chốt nội dung:**
+- Rà soát dữ liệu project hiện tại, đánh dấu trường đủ/chưa đủ và nội dung cần biên tập.
+- Cập nhật template detail page để thể hiện sáu trường thống nhất.
+- Biên tập nội dung dài thành mô tả ngắn và key contributions có cấu trúc, không thêm dữ kiện ngoài nguồn.
+- Áp dụng mẫu trước cho một nhóm đại diện thuộc Learn, Innovate và Network.
+- Kiểm tra desktop/mobile, project thiếu media, route và CTA.
+- Sau khi duyệt mẫu, áp dụng cho các project detail còn lại.
+
+**Tiêu chí review:** người xem phân biệt được mô tả sản phẩm với phần Linh trực tiếp phụ trách; status/achievement có nguồn; nội dung có thể quét nhanh; media, link và CTA hiện có tiếp tục hoạt động; bố cục responsive.
+
+**Ghi chú chỉnh sửa của Linh:**
+- [Thêm/sửa tại đây]

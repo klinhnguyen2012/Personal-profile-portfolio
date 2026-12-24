@@ -1,4 +1,4 @@
-import { learnPages } from "../../sections/02-learn/content";
+import { learnPages, type AchievementLearnPage, type CreativeLearnPage } from "../../sections/02-learn/content";
 import { learningCertificates } from "../../sections/02-learn/content";
 import { innovateCompetitions, innovateShowcaseProjects } from "../../sections/03-innovate/project-content";
 import { networkProjects } from "../../sections/04-network/project-content";
@@ -50,7 +50,8 @@ const projectCard = (project: (typeof innovateShowcaseProjects)[number]): Chapte
   imageAlt: project.cover?.alt ?? project.gallery?.find((media) => !media.src.endsWith(".pdf"))?.alt,
 });
 
-const learnCards: ChapterIndexCard[] = learnPages.filter((page) => page.kind !== "education").map((page) => {
+const creativeToolSlugs = new Set(["illustrator", "photoshop", "figma", "premiere-pro"]);
+const learnCards: ChapterIndexCard[] = learnPages.filter((page): page is AchievementLearnPage | CreativeLearnPage => (page.kind === "achievement" || page.kind === "creative") && !(page.kind === "creative" && creativeToolSlugs.has(page.slug))).map((page) => {
   if (page.kind === "achievement") {
     return {
       title: page.cardTitle,
@@ -73,6 +74,17 @@ const learnCards: ChapterIndexCard[] = learnPages.filter((page) => page.kind !==
     imageAlt: page.certificatePreviewImageAlt ?? page.previewImageAlt ?? page.gallery[0]?.alt ?? `${page.title} selected work`,
     imageFit: page.certificatePreviewImage ? "contain" : "cover",
   };
+});
+const creativeSuite = learnPages.find((page) => page.kind === "creative-suite");
+if (creativeSuite) learnCards.push({
+  title: creativeSuite.title,
+  label: creativeSuite.discipline,
+  description: "Four creative tools, certificates and selected work.",
+  href: `/learn/${creativeSuite.slug}`,
+  project: "Illustrator · Photoshop · Figma · Premiere Pro",
+  image: "/02-learn/certificates/figma-certificate.jpg",
+  imageAlt: "ColorME UI Design with Figma certificate, representing the four creative tool certificates in this section.",
+  imageFit: "contain",
 });
 
 export const chapterIndexEntries: ChapterIndexEntry[] = [

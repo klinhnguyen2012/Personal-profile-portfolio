@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../styles/globals.css";
+import ScrollReveals from "../components/ScrollReveals";
 
 export const metadata: Metadata = {
   title: "Khanh Linh Nguyen — Product Manager & Business Analyst",
@@ -20,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased"><ScrollReveals />{children}</body>
     </html>
   );
 }

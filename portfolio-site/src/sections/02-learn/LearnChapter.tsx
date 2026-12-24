@@ -1,7 +1,7 @@
 import Image from "next/image";
 import LearningResources from "./LearningResources";
 import { LearnLink } from "./LearnNavigation";
-import { learnPages, type AchievementLearnPage, type CreativeLearnPage } from "./content";
+import { learnPages, type AchievementLearnPage, type CreativeLearnPage, type CreativeSuitePage } from "./content";
 import { projects } from "../../lib/projects";
 import { getImageDimensions } from "../../lib/image-dimensions";
 
@@ -30,16 +30,16 @@ function AchievementCard({ page, index }: { page: AchievementLearnPage; index: n
   );
 }
 
-function CreativeCard({ page, index }: { page: CreativeLearnPage; index: number }) {
-  const media = page.gallery[0];
-  const preview = page.previewImage ?? media?.src;
+function CreativeCard({ page, index }: { page: CreativeLearnPage | CreativeSuitePage; index: number }) {
+  const media = page.kind === "creative" ? page.gallery[0] : undefined;
+  const preview = page.kind === "creative-suite" ? "/02-learn/certificates/figma-certificate.jpg" : page.previewImage ?? media?.src;
   return (
     <LearnLink className="learn-creative" href={`/learn/${page.slug}`}>
       <div className="learn-creative-image">
         {preview ? (
           <Image
             src={preview}
-            alt={page.previewImageAlt ?? media?.alt ?? `${page.title} work preview`}
+            alt={page.kind === "creative-suite" ? "Figma certificate representing four creative tool certificates" : page.previewImageAlt ?? media?.alt ?? `${page.title} work preview`}
             fill
             sizes="(max-width: 42rem) 100vw, 50vw"
             loading="lazy"
@@ -47,24 +47,19 @@ function CreativeCard({ page, index }: { page: CreativeLearnPage; index: number 
         ) : <span className="learn-creative-empty">Work sample needed</span>}
         <span className="learn-creative-number">0{index + 1}</span>
         <span className="learn-creative-logo">
-          <Image
-            src={page.logo}
-            alt=""
-            {...getImageDimensions(page.logo)}
-            sizes="2.55rem"
-            loading="lazy"
-          />
+          {page.kind === "creative" && <Image src={page.logo} alt="" {...getImageDimensions(page.logo)} sizes="2.55rem" loading="lazy" />}
         </span>
       </div>
       <div className="learn-creative-label"><span><strong>{page.title}</strong><small>{page.discipline}</small></span><span aria-hidden="true">↗</span></div>
-      {page.placeholder && <span className="learn-placeholder-label">Screen captures needed</span>}
+      {page.kind === "creative" && page.placeholder && <span className="learn-placeholder-label">Screen captures needed</span>}
     </LearnLink>
   );
 }
 
 export default function LearnChapter() {
   const achievements = learnPages.filter((item): item is AchievementLearnPage => item.kind === "achievement");
-  const creative = learnPages.filter((item): item is CreativeLearnPage => item.kind === "creative");
+  const mergedSlugs = new Set(["illustrator", "photoshop", "figma", "premiere-pro"]);
+  const creative = learnPages.filter((item): item is CreativeLearnPage | CreativeSuitePage => item.kind === "creative-suite" || (item.kind === "creative" && !mergedSlugs.has(item.slug)));
   return (
     <section className="learn-chapter frame" id="learn" aria-labelledby="learn-title">
       <div className="section-meta"><span>02 / EDUCATION &amp; GROWTH</span><span>Portfolio</span></div>

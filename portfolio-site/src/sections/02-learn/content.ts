@@ -43,7 +43,17 @@ export type EducationLearnPage = {
   nextSlug: string;
 };
 
-export type LearnPage = AchievementLearnPage | CreativeLearnPage | EducationLearnPage;
+export type CreativeSuitePage = {
+  kind: "creative-suite";
+  slug: "creative-tools";
+  title: string;
+  discipline: string;
+  intro: string;
+  tools: Array<Extract<LearnPage, { kind: "creative" }>>;
+  nextSlug: string;
+};
+
+export type LearnPage = AchievementLearnPage | CreativeLearnPage | EducationLearnPage | CreativeSuitePage;
 
 export const learnPages: LearnPage[] = [
   {
@@ -151,6 +161,10 @@ export const learnPages: LearnPage[] = [
     nextSlug: "dcc-dragon-capital",
   },
 ];
+
+const creativeToolSlugs = new Set(["illustrator", "photoshop", "figma", "premiere-pro"]);
+const creativeTools = learnPages.filter((page): page is CreativeLearnPage => page.kind === "creative" && creativeToolSlugs.has(page.slug));
+learnPages.push({ kind: "creative-suite", slug: "creative-tools", title: "Creative tools", discipline: "Design · UI/UX · Video", intro: "Selected coursework and projects across four creative tools.", tools: creativeTools, nextSlug: "dcc-dragon-capital" });
 
 export const learnRouteSlugs = learnPages.map((page) => page.slug);
 
