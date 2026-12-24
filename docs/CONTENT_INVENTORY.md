@@ -67,13 +67,16 @@ Inventory of content and media currently present in application source. This is 
 - 02-learn/coursework/poster-exercise.png
 - 02-learn/coursework/quidditch-infographic-optimized.jpg
 - 02-learn/coursework/quidditch-sketch-optimized.jpg
-- 02-learn/dcc-recognition.jpg
-- 02-learn/dcc-storyboard.png
-- 02-learn/dcc-team-presentation.jpg
-- 02-learn/dmsp-eucerin-storyboard.png
-- 02-learn/dmsp-video-thumb.jpg
-- 02-learn/eucerin-figma-overview.png
-- 02-learn/rmit-university-logo.svg
+- 02-learn/dcc/dcc-recognition.jpg
+- 02-learn/dcc/dcc-storyboard.png
+- 02-learn/dcc/dcc-team-presentation.jpg
+- 02-learn/dmsp-eucerin/storyboard.png
+- 02-learn/dmsp-eucerin/pitch-team.jpg
+- 02-learn/dmsp-eucerin/second-prize.jpg
+- 02-learn/dmsp-eucerin/team-award.jpg
+- 02-learn/dmsp-eucerin/video-thumb.jpg
+- 02-learn/dmsp-eucerin/figma-overview.png
+- 02-learn/rmit/rmit-university-logo.svg
 
 ### 03 — Innovate
 

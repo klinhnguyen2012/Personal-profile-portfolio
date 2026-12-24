@@ -107,7 +107,7 @@ export const chapterIndexEntries: ChapterIndexEntry[] = [
     name: "LEARN",
     previewTitle: "Learning beyond the classroom.",
     description: "Client course projects, award-winning work and creative practice.",
-    image: "/02-learn/eucerin-figma-overview.png",
+    image: "/02-learn/dmsp-eucerin/figma-overview.png",
     imageAlt: "Overview of Eucerin Skin Diary Figma prototype screens",
     cards: learnCards,
     recognition: "Semi-finalist · Social Business Creation 2024 · 9th Edition · Montréal",
